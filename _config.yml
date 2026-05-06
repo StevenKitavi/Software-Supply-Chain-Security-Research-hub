@@ -1,7 +1,10 @@
 title: "Software Supply Chain Security Research Hub"
 description: "Independent research on the SLSA framework, supply chain threats, and practical mitigations."
 baseurl: "/Software-Supply-Chain-Security-Research-hub"
-url: "https://stevenkitavi.github.io"
+url: "https://terveyshealthtech.github.io"
+
+# Clean URLs: /threats/stale-approval-exploitation/ not .md or .html
+permalink: pretty
 
 # Theme
 theme: just-the-docs

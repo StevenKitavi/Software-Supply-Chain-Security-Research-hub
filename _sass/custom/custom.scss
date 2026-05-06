@@ -4,75 +4,48 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// Layout — wider, spacious, like TeamPCP's full-bleed feel
+// Layout — full-bleed like TeamPCP; $content-width overridden in setup.scss
 // -----------------------------------------------------------------------------
 
-// Widen the overall page wrapper
-.page-wrap {
-  max-width: 100% !important;
-}
-
-// Sidebar: a bit wider so nav text has room
+// Sidebar: already 280px via $nav-width in setup.scss; just style it
 .side-bar {
-  width: 280px !important;
-  min-width: 280px !important;
+  border-right: 1px solid #1a2540;
 }
 
-// Push main content next to the wider sidebar
-@media (min-width: 800px) {
-  .main {
-    margin-left: 280px !important;
-  }
-
-  .main-header {
-    left: 280px !important;
-  }
-}
-
-// Content column: much wider, generous horizontal padding
+// Remove any residual max-width caps on content wrappers
 .main-content-wrap {
-  max-width: 1200px !important;
-  padding-left: 3rem !important;
-  padding-right: 3rem !important;
-  margin: 0 auto !important;
+  max-width: none !important;
+  padding-left: 3.5rem !important;
+  padding-right: 3.5rem !important;
+  box-sizing: border-box;
 }
 
-// More vertical breathing room inside the content area
 .main-content {
   padding-top: 2.5rem !important;
   padding-bottom: 4rem !important;
+  max-width: none !important;
 }
 
-// Header bar spans full width of main area
+// Header bar: full width, no gap on right
 .main-header {
   right: 0 !important;
   padding-left: 2rem !important;
   padding-right: 2rem !important;
 }
 
-// Toc (table of contents) if present
-.toc-wrap {
-  padding-right: 2rem;
-}
-
-// Search bar in header — give it more room
+// Search bar grows to fill available header space
 .search {
   flex: 1 1 0 !important;
   max-width: 600px !important;
 }
 
-// Wider nav list items — more breathing room between entries
+// Nav: more breathing room between entries
 .nav-list .nav-list-link {
   padding: 0.45rem 0.85rem !important;
 }
 
-.nav-list .nav-list-item {
-  margin-bottom: 0.1rem;
-}
-
-// Section headings in nav: add a bit of top breathing room
 .nav-list > .nav-list-item {
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
 }
 
 // Sidebar internal padding
@@ -598,7 +571,7 @@ hr {
 }
 
 // -----------------------------------------------------------------------------
-// Responsive — tighten mobile view
+// Responsive
 // -----------------------------------------------------------------------------
 @media (max-width: 800px) {
   h1 { font-size: 1.6rem; }
@@ -607,19 +580,12 @@ hr {
   .main-content-wrap {
     padding-left: 1.25rem !important;
     padding-right: 1.25rem !important;
-    max-width: 100% !important;
-  }
-
-  .main-content {
-    padding: 1.5rem 0 !important;
   }
 }
 
-// Wide screens: let it breathe even more
 @media (min-width: 1400px) {
   .main-content-wrap {
-    max-width: 1400px !important;
-    padding-left: 4rem !important;
-    padding-right: 4rem !important;
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
   }
 }

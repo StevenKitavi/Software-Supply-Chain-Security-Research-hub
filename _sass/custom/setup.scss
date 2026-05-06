@@ -1,0 +1,18 @@
+// _sass/custom/setup.scss
+// Runs BEFORE just-the-docs compiles its own SCSS — variable overrides go here.
+// CSS !important in custom.scss cannot beat compiled SCSS; this file can.
+
+// Full-width content — no max-width cap
+$content-width: 100%;
+
+// Wider sidebar
+$nav-width: 280px;
+
+// Slightly larger base font
+$body-font-size: 16px;
+
+// More generous line height
+$body-line-height: 1.8;
+
+// Code font size
+$mono-font-size: 14px;
