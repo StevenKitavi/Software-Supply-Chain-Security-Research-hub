@@ -1,0 +1,31 @@
+# Changelog
+
+All notable research updates, new documents, and experiment additions are documented here.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).  
+Research versioning follows [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH  
+- MAJOR: Significant new research area or framework added  
+- MINOR: New threat, mitigation, or assessment document  
+- PATCH: Corrections, clarifications, additional references
+
+---
+
+## [0.1.0] — 2026-05-06
+
+### Added
+- Initial repository structure with README, SECURITY, CONTRIBUTING, LICENSE
+- `/threats/` directory with five threat write-ups:
+  - Stale Approval Exploitation
+  - Branch Protection Bypass
+  - Dependency Confusion
+  - Build System Tampering
+  - Multi-Role Manipulation
+- `/mitigations/` directory covering dependency pinning, lockfile enforcement, container signing, branch protection hardening
+- `/assessments/` directory: SLSA levels analysis, GitLab compliance walkthrough, GitHub Actions assessment
+- `/docs/` directory: methodology, SLSA threat model mapping, glossary, references, SBOM examples
+- `/experiments/` directory with reproducible CI/CD workflow examples and scripts
+
+### Research Scope
+- Primary framework: SLSA v1.2
+- Secondary frameworks: TUF, in-toto, Sigstore
+- Platforms assessed: GitLab CI, GitHub Actions

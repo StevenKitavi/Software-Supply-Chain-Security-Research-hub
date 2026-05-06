@@ -1,0 +1,49 @@
+# SLSA Level 2 — GitLab CI Pipeline Example
+# Copy this file as .gitlab-ci.yml in your GitLab project
+#
+# Documentation: experiments/gitlab-ci-slsa/README.md
+# Threat addressed: Build System Tampering
+# SLSA level: 2 (signed provenance from hosted build platform)
+
+stages:
+  - build
+  - verify
+
+# ─── SLSA Level 2: Artifact Build with Provenance ───────────────────────────
+
+build-artifact:
+  stage: build
+  image: alpine:3.19
+  variables:
+    RUNNER_GENERATE_ARTIFACTS_METADATA: "true"   # GitLab generates SLSA provenance
+  before_script:
+    - apk add --no-cache coreutils
+  script:
+    - echo "=== Build Stage ==="
+    - mkdir -p dist
+    - echo "app version 1.0.0 built from $CI_COMMIT_SHA" > dist/app.txt
+    - sha256sum dist/app.txt | tee dist/app.txt.sha256
+    - echo "=== Build complete ==="
+  artifacts:
+    name: "slsa-demo-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - dist/
+    expire_in: 7 days
+
+# ─── Consumer-side verification simulation ───────────────────────────────────
+
+verify-artifact:
+  stage: verify
+  image: alpine:3.19
+  needs: [build-artifact]
+  before_script:
+    - apk add --no-cache coreutils
+  script:
+    - echo "=== Verify Stage ==="
+    - echo "Verifying artifact hash..."
+    - cd dist && sha256sum -c app.txt.sha256
+    - echo "Hash verification passed."
+    - echo ""
+    - echo "In a real deployment, you would also run:"
+    - echo "  glab attestation verify ./dist/app.txt -p \$CI_PROJECT_PATH"
+    - echo "=== Verification complete ==="
