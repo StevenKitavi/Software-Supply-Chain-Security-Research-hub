@@ -86,12 +86,12 @@ html, body { background-color: #09080f; }
 .site-title {
   font-family: 'JetBrains Mono', monospace !important;
   font-weight: 700 !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.02em !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.45 !important;
   color: #c8d0e0 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
   display: block;
 }
 .site-footer {
