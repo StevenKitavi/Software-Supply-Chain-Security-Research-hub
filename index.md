@@ -5,64 +5,74 @@ nav_order: 1
 permalink: /
 ---
 
-# Software Supply Chain Security Research Hub
+<div class="home-hero">
+  <h1>Software Supply Chain <span class="gradient-text">Security</span> Research Hub</h1>
+  <p class="home-subtitle">Independent, verifiable research on the SLSA framework, supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, and dependency integrity.</p>
+  <div class="home-meta">
+    <span>Last updated: <strong>May 2026</strong></span>
+    <a href="https://github.com/TerveysHealthTech/Software-Supply-Chain-Security-Research-hub" class="home-btn">GitHub ↗</a>
+  </div>
+</div>
 
-Independent, verifiable research on the [SLSA framework](https://slsa.dev), supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, and dependency integrity.
+<div class="home-cards">
 
----
+  <div class="home-card" style="border-left-color:#ff2d78">
+    <div class="home-card-label" style="color:#ff2d78">Threat Analysis</div>
+    <h3><a href="threats/">SLSA Threats A–H</a></h3>
+    <p>Write-ups for each SLSA threat category with real-world analogues, attack scenarios, and detection signals — from source integrity to dependency confusion.</p>
+    <a href="threats/" class="card-link">Explore threats →</a>
+  </div>
 
-## What's Here
+  <div class="home-card" style="border-left-color:#38bdf8">
+    <div class="home-card-label" style="color:#38bdf8">Mitigations</div>
+    <h3><a href="mitigations/">Reproducible Hardening Configs</a></h3>
+    <p>Branch protection rules, dependency pinning strategies, lockfile enforcement, and container signing — each with tested, copy-paste configurations.</p>
+    <a href="mitigations/" class="card-link">See mitigations →</a>
+  </div>
 
-| Section | Description |
-|---------|-------------|
-| [Threat Analysis](threats/) | Write-ups for SLSA threats A–F with real-world analogues |
-| [Mitigations](mitigations/) | Reproducible configurations for branch protection, pinning, lockfiles, and container signing |
-| [Assessments](assessments/) | SLSA Level 1–3 analysis for GitHub Actions and GitLab CI/CD |
-| [Documentation](docs-hub/) | Methodology, threat model, glossary, and references |
-| [Experiments](experiments/) | Hands-on labs — run the pipelines yourself |
+  <div class="home-card" style="border-left-color:#a855f7">
+    <div class="home-card-label" style="color:#a855f7">Assessments</div>
+    <h3><a href="assessments/">SLSA Level Analysis</a></h3>
+    <p>Platform-by-platform SLSA Level 1–3 compliance analysis for GitHub Actions and GitLab CI/CD, with gap analysis and upgrade paths.</p>
+    <a href="assessments/" class="card-link">Read assessments →</a>
+  </div>
 
----
+  <div class="home-card" style="border-left-color:#c084fc">
+    <div class="home-card-label" style="color:#c084fc">Documentation</div>
+    <h3><a href="docs-hub/">Methodology, Threat Model &amp; Glossary</a></h3>
+    <p>Research methodology, the full SLSA threat model mapping, glossary of terms, curated references, and SBOM examples.</p>
+    <a href="docs-hub/" class="card-link">Open docs →</a>
+  </div>
 
-## Key Findings
+  <div class="home-card" style="border-left-color:#34d399">
+    <div class="home-card-label" style="color:#34d399">Experiments</div>
+    <h3><a href="experiments/">Hands-on Labs</a></h3>
+    <p>Runnable pipelines for dependency pinning, container signing with Cosign/Sigstore, and GitLab CI SLSA provenance — clone and try them yourself.</p>
+    <a href="experiments/" class="card-link">Run experiments →</a>
+  </div>
 
-**SLSA Level 2 is achievable today on both platforms** — GitLab with `RUNNER_GENERATE_ARTIFACTS_METADATA: "true"` and GitHub Actions with `actions/attest-build-provenance`. No additional tooling required beyond a standard runner.
+</div>
 
-**Keyless Sigstore signing eliminates long-lived key management risk.** GitLab's official [Cosign.gitlab-ci.yml](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml) template signs images by immutable SHA-256 digest via an ephemeral OIDC-bound certificate. The certificate and signature are recorded in the Rekor public transparency log.
+<div class="home-findings">
+  <h2>Key Findings</h2>
 
-**Tags are mutable; digests are not.** Signing `registry/image:latest` provides no tamper evidence — the tag can be silently repointed. Signing `registry/image@sha256:abc…` cryptographically binds the signature to specific bytes.
+  <div class="home-finding">
+    <div class="home-finding-dot"></div>
+    <p><strong>SLSA Level 2 is achievable today on both platforms</strong> — GitLab with <code>RUNNER_GENERATE_ARTIFACTS_METADATA: "true"</code> and GitHub Actions with <code>actions/attest-build-provenance</code>. No additional tooling required beyond a standard runner.</p>
+  </div>
 
-**Dependency confusion (Threat E) remains under-controlled.** Most teams pin versions but not registries. Using scoped npm packages (`@org/package`), explicit `--index-url` for pip, and GitHub Dependency Review Action closes the gap.
+  <div class="home-finding">
+    <div class="home-finding-dot" style="background:#38bdf8"></div>
+    <p><strong>Keyless Sigstore signing eliminates long-lived key management risk.</strong> GitLab's official Cosign template signs images by SHA-256 digest via an ephemeral OIDC-bound certificate recorded in the Rekor public transparency log.</p>
+  </div>
 
----
+  <div class="home-finding">
+    <div class="home-finding-dot" style="background:#a855f7"></div>
+    <p><strong>Tags are mutable; digests are not.</strong> Signing <code>registry/image:latest</code> provides no tamper evidence — the tag can be repointed. Signing <code>registry/image@sha256:…</code> cryptographically binds the signature to specific bytes.</p>
+  </div>
 
-## Research Scope
-
-- **Framework:** SLSA v1.2 (Threats A–H)
-- **Platforms:** GitHub Actions, GitLab CI/CD 18.x
-- **Tools:** Cosign/Sigstore, in-toto, Syft, Grype, OpenSSF Scorecard, Kyverno, TUF
-- **Date:** May 2026
-
----
-
-## Quick Start
-
-Clone and browse locally, or run any experiment:
-
-```bash
-git clone https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub.git
-cd Software-Supply-Chain-Security-Research-hub
-
-# (Optional) serve the docs site locally
-bundle install
-bundle exec jekyll serve
-# → http://localhost:4000/Software-Supply-Chain-Security-Research-hub/
-```
-
-Or jump straight to a hands-on lab → [Experiments](experiments/).
-
----
-
-## License
-
-- **Documentation:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Code / Scripts:** [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+  <div class="home-finding">
+    <div class="home-finding-dot" style="background:#fbbf24"></div>
+    <p><strong>Dependency confusion (Threat E) remains under-controlled.</strong> Most teams pin versions but not registries. Scoped npm packages, explicit <code>--index-url</code> for pip, and the GitHub Dependency Review Action close the gap.</p>
+  </div>
+</div>
