@@ -1,8 +1,7 @@
 // _sass/custom/setup.scss — runs BEFORE just-the-docs compiles its SCSS
 // Variable overrides here beat the theme's defaults.
-
-// Remove the 900px content width cap entirely
-$content-width: 100%;
+// Note: $content-width must stay as a px value — the theme does px+% arithmetic.
+// Full-width layout is handled via CSS max-width: none !important in custom.scss.
 
 // Sidebar width
 $nav-width: 280px;
