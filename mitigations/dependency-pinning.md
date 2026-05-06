@@ -3,6 +3,7 @@ layout: default
 title: Dependency Pinning
 parent: Mitigations
 nav_order: 2
+permalink: /mitigations/dependency-pinning/
 ---
 
 # Mitigation: Dependency Pinning

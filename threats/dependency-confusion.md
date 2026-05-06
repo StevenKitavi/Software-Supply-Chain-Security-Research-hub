@@ -3,6 +3,7 @@ layout: default
 title: Dependency Confusion
 parent: Threat Analysis
 nav_order: 3
+permalink: /threats/dependency-confusion/
 ---
 
 # Threat: Dependency Confusion (Namespace Confusion Attack)

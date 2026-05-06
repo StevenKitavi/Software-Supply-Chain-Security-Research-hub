@@ -3,6 +3,7 @@ layout: default
 title: Lockfile Enforcement
 parent: Mitigations
 nav_order: 3
+permalink: /mitigations/lockfile-enforcement/
 ---
 
 # Mitigation: Lockfile Enforcement

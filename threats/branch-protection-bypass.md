@@ -3,6 +3,7 @@ layout: default
 title: Branch Protection Bypass
 parent: Threat Analysis
 nav_order: 2
+permalink: /threats/branch-protection-bypass/
 ---
 
 # Threat: Branch Protection Bypass

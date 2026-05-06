@@ -3,6 +3,7 @@ layout: default
 title: References
 parent: Documentation
 nav_order: 4
+permalink: /docs-hub/references/
 ---
 
 # References

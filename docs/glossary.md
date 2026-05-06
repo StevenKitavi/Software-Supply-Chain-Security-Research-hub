@@ -3,6 +3,7 @@ layout: default
 title: Glossary
 parent: Documentation
 nav_order: 3
+permalink: /docs-hub/glossary/
 ---
 
 # Glossary

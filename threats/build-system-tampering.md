@@ -3,6 +3,7 @@ layout: default
 title: Build System Tampering
 parent: Threat Analysis
 nav_order: 4
+permalink: /threats/build-system-tampering/
 ---
 
 # Threat: Build System Tampering

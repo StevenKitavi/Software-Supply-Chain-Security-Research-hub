@@ -3,6 +3,7 @@ layout: default
 title: SLSA Levels Analysis
 parent: Assessments
 nav_order: 1
+permalink: /assessments/slsa-levels-analysis/
 ---
 
 # Assessment: SLSA Levels 1–3 — Comprehensive Analysis

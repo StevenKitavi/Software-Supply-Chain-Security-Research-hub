@@ -3,6 +3,7 @@ layout: default
 title: Container Signing
 parent: Mitigations
 nav_order: 4
+permalink: /mitigations/container-signing/
 ---
 
 # Mitigation: Container Image Signing

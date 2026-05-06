@@ -3,6 +3,7 @@ layout: default
 title: Methodology
 parent: Documentation
 nav_order: 1
+permalink: /docs-hub/methodology/
 ---
 
 # Research Methodology

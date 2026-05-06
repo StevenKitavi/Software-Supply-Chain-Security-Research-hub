@@ -3,6 +3,7 @@ layout: default
 title: SLSA Threat Model
 parent: Documentation
 nav_order: 2
+permalink: /docs-hub/slsa-threat-model/
 ---
 
 # SLSA Threat Model — Research Mapping

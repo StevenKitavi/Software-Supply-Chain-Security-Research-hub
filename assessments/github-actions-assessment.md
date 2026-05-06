@@ -3,6 +3,7 @@ layout: default
 title: GitHub Actions Assessment
 parent: Assessments
 nav_order: 3
+permalink: /assessments/github-actions-assessment/
 ---
 
 # Assessment: GitHub Actions — Supply Chain Security Analysis

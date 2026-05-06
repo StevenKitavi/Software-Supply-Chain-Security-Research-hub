@@ -3,6 +3,7 @@ layout: default
 title: Branch Protection Hardening
 parent: Mitigations
 nav_order: 1
+permalink: /mitigations/branch-protection-hardening/
 ---
 
 # Mitigation: Branch Protection Hardening

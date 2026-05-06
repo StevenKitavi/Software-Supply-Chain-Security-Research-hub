@@ -3,6 +3,7 @@ layout: default
 title: Multi-Role Manipulation
 parent: Threat Analysis
 nav_order: 5
+permalink: /threats/multi-role-manipulation/
 ---
 
 # Threat: Multi-Role Manipulation

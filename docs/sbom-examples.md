@@ -3,6 +3,7 @@ layout: default
 title: SBOM Examples
 parent: Documentation
 nav_order: 5
+permalink: /docs-hub/sbom-examples/
 ---
 
 # SBOM Examples and Generation Guide

@@ -1,18 +1,12 @@
-// _sass/custom/setup.scss
-// Runs BEFORE just-the-docs compiles its own SCSS — variable overrides go here.
-// CSS !important in custom.scss cannot beat compiled SCSS; this file can.
+// _sass/custom/setup.scss — runs BEFORE just-the-docs compiles its SCSS
+// Variable overrides here beat the theme's defaults.
 
-// Full-width content — no max-width cap
+// Remove the 900px content width cap entirely
 $content-width: 100%;
 
-// Wider sidebar
+// Sidebar width
 $nav-width: 280px;
 
-// Slightly larger base font
-$body-font-size: 16px;
-
-// More generous line height
+// Typography base
+$body-font-size: 15.5px;
 $body-line-height: 1.8;
-
-// Code font size
-$mono-font-size: 14px;
