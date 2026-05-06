@@ -1,9 +1,10 @@
-# Experiment: GitLab CI/CD — SLSA Level 2 Provenance
+# Experiment: GitLab CI/CD — SLSA Level 2 Provenance + Cosign Image Signing
 
-**Purpose:** Configure a real GitLab CI pipeline to generate SLSA Level 2 provenance for build artifacts.  
+**Purpose:** Configure a GitLab CI pipeline to generate SLSA Level 2 provenance for artifacts and sign container images by digest using the official GitLab Cosign template.  
 **Threat addressed:** [Build System Tampering](../../threats/build-system-tampering.md)  
 **Platform:** GitLab.com (free tier supported)  
-**Time to complete:** ~25 minutes
+**Official template:** [`Cosign.gitlab-ci.yml`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml)  
+**Time to complete:** ~30 minutes
 
 ---
 
@@ -123,6 +124,101 @@ cat artifacts-metadata.json | python3 -m json.tool | head -60
     }
   }
 }
+```
+
+---
+
+## Experiment: Container Image Signing with Official Cosign Template
+
+GitLab provides an official [`Cosign.gitlab-ci.yml`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml)
+CI template that extends `Docker.gitlab-ci.yml` to sign the image **by digest** immediately after pushing.
+
+### Why sign by digest, not by tag?
+
+Tags (`latest`, `v1.2.3`) are **mutable** — they can be silently repointed to different image content.  
+Digests (`sha256:abc123...`) are **immutable** — they are a SHA-256 hash of the exact image manifest.  
+Signing the digest means the signature is cryptographically bound to specific bytes, not a name that could change.
+
+### Step 1 — Create a `.gitlab-ci.yml` using the official Cosign template
+
+```yaml
+# .gitlab-ci.yml
+# Source: https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml
+# Docs:   https://docs.gitlab.com/ci/yaml/signing_examples/
+
+include:
+  - template: Docker.gitlab-ci.yml    # Provides docker-build job: build + push + sets $DOCKER_IMAGE_NAME
+
+docker-build:
+  variables:
+    COSIGN_YES: "true"                # Skip confirmation prompts for non-destructive operations
+  id_tokens:
+    SIGSTORE_ID_TOKEN:                # Short-lived OIDC token; Cosign presents it to Fulcio to get a signing cert
+      aud: sigstore
+  after_script:
+    - apk add --update cosign
+    # Resolve the immutable digest of the pushed image — never sign a mutable tag
+    - IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$DOCKER_IMAGE_NAME")"
+    - cosign sign "$IMAGE_DIGEST"
+    # cosign steps:
+    #   1. Presents SIGSTORE_ID_TOKEN to Fulcio (Sigstore CA)
+    #   2. Receives a short-lived cert bound to the GitLab CI job identity
+    #   3. Signs IMAGE_DIGEST with the ephemeral key
+    #   4. Pushes the OCI signature to the registry alongside the image
+    #   5. Records the cert + signature in the Rekor public transparency log
+```
+
+**What `Docker.gitlab-ci.yml` provides (so you don't have to write it):**
+- `docker login` to `$CI_REGISTRY` using `$CI_REGISTRY_USER` / `$CI_REGISTRY_PASSWORD`
+- `docker build -t $DOCKER_IMAGE_NAME .`
+- `docker push $DOCKER_IMAGE_NAME`
+- Sets `$DOCKER_IMAGE_NAME` = `$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA`
+
+### Step 2 — Run the pipeline
+
+Push to GitLab. In the `docker-build` job log you should see:
+
+```
+$ apk add --update cosign
+...
+$ IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$DOCKER_IMAGE_NAME")"
+$ cosign sign "$IMAGE_DIGEST"
+Generating ephemeral keys...
+Retrieving signed certificate...
+Successfully verified SCT...
+tlog entry created with index: XXXXXXXX
+Pushing signature to: registry.gitlab.com/your-org/your-project
+```
+
+### Step 3 — Verify the signature
+
+```bash
+# Get the image digest from the pipeline job log or:
+IMAGE_DIGEST="registry.gitlab.com/YOUR_ORG/YOUR_PROJECT@sha256:..."
+
+# Verify — identity is the CI job's OIDC subject
+cosign verify \
+  --certificate-identity-regexp="https://gitlab.com/YOUR_ORG/YOUR_PROJECT/.*" \
+  --certificate-oidc-issuer="https://gitlab.com" \
+  "$IMAGE_DIGEST"
+
+# Expected output:
+# Verification for registry.gitlab.com/... --
+# The following checks were performed on each of these signatures:
+#   - The cosign claims were validated
+#   - Existence of the claims in the transparency log was verified offline
+#   - The code-signing certificate was verified using trusted certificate authority roots
+# [{"critical": {"identity": {...}, "image": {"docker-manifest-digest": "sha256:..."}, ...}}]
+```
+
+### Step 4 — Confirm the Rekor transparency log entry
+
+```bash
+# Look up the Rekor entry for the image digest
+COSIGN_REKOR_SEARCH_URL="https://rekor.sigstore.dev/api/v1/index/retrieve"
+
+# Or use the rekor-cli
+rekor-cli search --artifact "$IMAGE_DIGEST"
 ```
 
 ---

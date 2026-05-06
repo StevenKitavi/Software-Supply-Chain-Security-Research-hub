@@ -104,32 +104,80 @@ cosign verify-attestation \
 
 ---
 
-## Approach 2: GitLab CI — SLSA Level 2 Container Attestation
+## Approach 2: GitLab CI — Official Cosign Template (Recommended for GitLab)
 
-Per the [GitLab SLSA Level 3 documentation](https://docs.gitlab.com/ee/ci/runners/provenance/):
+Use GitLab's official [`Cosign.gitlab-ci.yml`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml)
+template. It extends `Docker.gitlab-ci.yml` and signs the image **by digest** after pushing,
+using a short-lived Sigstore ID token (`SIGSTORE_ID_TOKEN`) for keyless OIDC signing.
 
 ```yaml
-# .gitlab-ci.yml — container build with SLSA attestation (Level 3 experimental)
-build-dockerhub:
-  stage: build
-  variables:
-    ATTEST_CONTAINER_IMAGES: "true"    # Enable container attestation
-    CI_REGISTRY: docker.io
-    DOCKER_IMAGE_NAME: youruser/yourapp:stable
-  script:
-    - echo $DOCKER_REGISTRY_PASSWORD | docker login $CI_REGISTRY -u $DOCKER_REGISTRY_USER --password-stdin
-    - docker build -t $DOCKER_IMAGE_NAME .
-    - docker push $DOCKER_IMAGE_NAME
-    - IMAGE_DIGEST="$(docker inspect --format='{{index .Id}}' "$DOCKER_IMAGE_NAME")"
-    - echo "IMAGE_DIGEST=$IMAGE_DIGEST" >> build.env
-  artifacts:
-    reports:
-      dotenv: build.env
+# .gitlab-ci.yml — Official GitLab Cosign template
+# Source: https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml
+# Docs:   https://docs.gitlab.com/ci/yaml/signing_examples/
 
-# Prerequisites:
+include:
+  - template: Docker.gitlab-ci.yml    # Handles docker build + push, sets DOCKER_IMAGE_NAME
+
+docker-build:
+  variables:
+    COSIGN_YES: "true"                # Skip confirmation prompts for non-destructive operations
+  id_tokens:
+    SIGSTORE_ID_TOKEN:                # Short-lived OIDC token for Fulcio certificate issuance
+      aud: sigstore
+  after_script:
+    - apk add --update cosign
+    # Resolve the immutable digest — signs the exact content, not a mutable tag
+    - IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$DOCKER_IMAGE_NAME")"
+    - cosign sign "$IMAGE_DIGEST"
+    # Cosign:
+    #   1. Presents SIGSTORE_ID_TOKEN to Fulcio → receives short-lived signing cert
+    #   2. Signs IMAGE_DIGEST with ephemeral key
+    #   3. Pushes signature to OCI registry alongside image
+    #   4. Records cert + signature in Rekor transparency log
+```
+
+**Why sign by digest, not by tag?**  
+Tags are mutable — `latest` can be updated to point to a different image at any time.  
+A digest (`sha256:abc123...`) is immutable: it uniquely identifies the exact bytes of the image.  
+Signing the digest guarantees the signature is bound to a specific image content, not a name.
+
+### Verification (Consumer Side — GitLab)
+
+```bash
+# Verify using the GitLab CI OIDC issuer identity
+cosign verify \
+  --certificate-identity-regexp="https://gitlab.com/YOUR_ORG/YOUR_PROJECT/.*" \
+  --certificate-oidc-issuer="https://gitlab.com" \
+  "$IMAGE_DIGEST"
+
+# Or using glab (if SLSA attestation is also enabled)
+glab attestation verify "$IMAGE_DIGEST" -p YOUR_ORG/YOUR_PROJECT
+```
+
+### SLSA Level 3 Container Attestation (GitLab 18.3+, Experimental)
+
+```yaml
+# Combine Cosign signing with SLSA Level 3 attestation
+include:
+  - template: Docker.gitlab-ci.yml
+
+docker-build:
+  stage: build                         # REQUIRED for SLSA L3
+  variables:
+    COSIGN_YES: "true"
+    ATTEST_CONTAINER_IMAGES: "true"   # Enable GitLab L3 attestation alongside cosign signing
+  id_tokens:
+    SIGSTORE_ID_TOKEN:
+      aud: sigstore
+  after_script:
+    - apk add --update cosign
+    - IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$DOCKER_IMAGE_NAME")"
+    - cosign sign "$IMAGE_DIGEST"
+
+# Prerequisites for ATTEST_CONTAINER_IMAGES:
 # - Project must be public
 # - Must use the 'build' stage
-# - slsa_provenance_statement feature flag must be enabled (GitLab 18.3+)
+# - slsa_provenance_statement feature flag enabled (GitLab 18.3+)
 ```
 
 ---

@@ -1,21 +1,28 @@
-# SLSA Level 2 — GitLab CI Pipeline Example
-# Copy this file as .gitlab-ci.yml in your GitLab project
+# GitLab CI — SLSA Level 2 + Cosign Container Signing Example
+# Copy this file as .gitlab-ci.yml in your GitLab project.
 #
 # Documentation: experiments/gitlab-ci-slsa/README.md
-# Threat addressed: Build System Tampering
-# SLSA level: 2 (signed provenance from hosted build platform)
+# Threats addressed: Build System Tampering, container registry attacks
+# SLSA level: 2 (signed provenance) + Cosign image signing by digest
+#
+# Official Cosign template:
+# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml
+# Signing examples docs:
+# https://docs.gitlab.com/ci/yaml/signing_examples/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PART 1: Artifact build with SLSA Level 2 provenance
+# ─────────────────────────────────────────────────────────────────────────────
 
 stages:
   - build
   - verify
 
-# ─── SLSA Level 2: Artifact Build with Provenance ───────────────────────────
-
 build-artifact:
   stage: build
   image: alpine:3.19
   variables:
-    RUNNER_GENERATE_ARTIFACTS_METADATA: "true"   # GitLab generates SLSA provenance
+    RUNNER_GENERATE_ARTIFACTS_METADATA: "true"   # GitLab Runner generates SLSA L2 provenance
   before_script:
     - apk add --no-cache coreutils
   script:
@@ -47,3 +54,47 @@ verify-artifact:
     - echo "In a real deployment, you would also run:"
     - echo "  glab attestation verify ./dist/app.txt -p \$CI_PROJECT_PATH"
     - echo "=== Verification complete ==="
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PART 2: Container image build + Cosign signing by digest
+# Uses the official GitLab Cosign.gitlab-ci.yml template.
+#
+# The Docker.gitlab-ci.yml template handles:
+#   - docker build + push
+#   - sets $DOCKER_IMAGE_NAME automatically
+#
+# The docker-build extension adds:
+#   - SIGSTORE_ID_TOKEN: short-lived OIDC token, used by Cosign to get a
+#     certificate from Fulcio (Sigstore CA) — no long-lived keys needed
+#   - COSIGN_YES: skips confirmation prompts
+#   - Signs by IMAGE_DIGEST (immutable) not by tag (mutable)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# --- Uncomment the block below when using this for a container project ---
+
+# include:
+#   - template: Docker.gitlab-ci.yml    # Provides docker-build job with build + push
+#
+# docker-build:
+#   variables:
+#     COSIGN_YES: "true"                # Skip non-destructive operation prompts
+#   id_tokens:
+#     SIGSTORE_ID_TOKEN:                # OIDC token for Fulcio certificate issuance
+#       aud: sigstore
+#   after_script:
+#     - apk add --update cosign
+#     # Resolve the immutable content-addressed digest — never sign a mutable tag
+#     - IMAGE_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "$DOCKER_IMAGE_NAME")"
+#     - cosign sign "$IMAGE_DIGEST"
+#     # What cosign does:
+#     #   1. Exchanges SIGSTORE_ID_TOKEN with Fulcio for a short-lived signing cert
+#     #      bound to the GitLab CI job identity
+#     #   2. Signs IMAGE_DIGEST with the ephemeral key
+#     #   3. Pushes the OCI signature artifact to the registry alongside the image
+#     #   4. Records the certificate + signature in the Rekor transparency log
+#
+# # To verify the signed image:
+# #   cosign verify \
+# #     --certificate-identity-regexp="https://gitlab.com/YOUR_ORG/YOUR_PROJECT/.*" \
+# #     --certificate-oidc-issuer="https://gitlab.com" \
+# #     "$IMAGE_DIGEST"
