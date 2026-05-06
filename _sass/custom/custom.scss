@@ -4,6 +4,87 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
+// Layout — wider, spacious, like TeamPCP's full-bleed feel
+// -----------------------------------------------------------------------------
+
+// Widen the overall page wrapper
+.page-wrap {
+  max-width: 100% !important;
+}
+
+// Sidebar: a bit wider so nav text has room
+.side-bar {
+  width: 280px !important;
+  min-width: 280px !important;
+}
+
+// Push main content next to the wider sidebar
+@media (min-width: 800px) {
+  .main {
+    margin-left: 280px !important;
+  }
+
+  .main-header {
+    left: 280px !important;
+  }
+}
+
+// Content column: much wider, generous horizontal padding
+.main-content-wrap {
+  max-width: 1200px !important;
+  padding-left: 3rem !important;
+  padding-right: 3rem !important;
+  margin: 0 auto !important;
+}
+
+// More vertical breathing room inside the content area
+.main-content {
+  padding-top: 2.5rem !important;
+  padding-bottom: 4rem !important;
+}
+
+// Header bar spans full width of main area
+.main-header {
+  right: 0 !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+// Toc (table of contents) if present
+.toc-wrap {
+  padding-right: 2rem;
+}
+
+// Search bar in header — give it more room
+.search {
+  flex: 1 1 0 !important;
+  max-width: 600px !important;
+}
+
+// Wider nav list items — more breathing room between entries
+.nav-list .nav-list-link {
+  padding: 0.45rem 0.85rem !important;
+}
+
+.nav-list .nav-list-item {
+  margin-bottom: 0.1rem;
+}
+
+// Section headings in nav: add a bit of top breathing room
+.nav-list > .nav-list-item {
+  margin-top: 0.5rem;
+}
+
+// Sidebar internal padding
+.side-bar .site-header {
+  padding: 1.25rem 1.25rem !important;
+}
+
+.nav-list {
+  padding: 0.75rem 0.5rem !important;
+}
+
+// -----------------------------------------------------------------------------
 // CSS Custom Properties — override just-the-docs dark scheme variables
 // -----------------------------------------------------------------------------
 :root,
@@ -46,6 +127,23 @@ body {
   line-height: 1.75;
   letter-spacing: 0.01em;
   color: #94a3b8;
+}
+
+p {
+  margin-bottom: 1.25rem;
+}
+
+// Extra vertical rhythm between major content blocks
+.main-content > h2,
+.main-content > h3 {
+  margin-top: 3rem;
+}
+
+.main-content > p + h2,
+.main-content > ul + h2,
+.main-content > pre + h2,
+.main-content > table + h2 {
+  margin-top: 3.5rem;
 }
 
 code,
@@ -506,7 +604,22 @@ hr {
   h1 { font-size: 1.6rem; }
   h2 { font-size: 1.2rem; }
 
+  .main-content-wrap {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    max-width: 100% !important;
+  }
+
   .main-content {
-    padding: 1rem 1.25rem;
+    padding: 1.5rem 0 !important;
+  }
+}
+
+// Wide screens: let it breathe even more
+@media (min-width: 1400px) {
+  .main-content-wrap {
+    max-width: 1400px !important;
+    padding-left: 4rem !important;
+    padding-right: 4rem !important;
   }
 }
