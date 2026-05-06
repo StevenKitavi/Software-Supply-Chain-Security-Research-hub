@@ -13,7 +13,7 @@ nav_order: 3
 **Minimum SLSA Level to Mitigate:** Level 2 (dependency pinning + verification)  
 **Severity:** Critical  
 **CVE Reference:** Widely demonstrated in 2021 by Alex Birsan (35+ companies affected)  
-**Mitigation:** [dependency-pinning.md](../mitigations/dependency-pinning.md)
+**Mitigation:** [dependency-pinning](../mitigations/dependency-pinning/)
 
 ---
 
@@ -93,7 +93,7 @@ Birsan earned over **$130,000 in bug bounties**.
 
 ## Mitigation
 
-See [dependency-pinning.md](../mitigations/dependency-pinning.md) for full implementation.
+See [dependency-pinning](../mitigations/dependency-pinning/) for full implementation.
 
 **Quick summary:**
 - Pin all dependencies to exact versions AND commit hashes / integrity hashes

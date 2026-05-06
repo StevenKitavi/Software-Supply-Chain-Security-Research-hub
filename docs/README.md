@@ -14,8 +14,8 @@ Supporting documentation: research methodology, the SLSA threat model mapping, g
 
 | File | Description |
 |------|-------------|
-| [methodology.md](methodology.md) | Research process, standards, reproducibility approach |
-| [slsa-threat-model.md](slsa-threat-model.md) | Full SLSA threat model with findings mapped to categories |
-| [glossary.md](glossary.md) | Definitions for all key terms used in this research |
-| [references.md](references.md) | Curated bibliography of authoritative sources |
-| [sbom-examples.md](sbom-examples.md) | SBOM format examples (CycloneDX, SPDX) and generation guide |
+| [methodology](methodology/) | Research process, standards, reproducibility approach |
+| [slsa-threat-model](slsa-threat-model/) | Full SLSA threat model with findings mapped to categories |
+| [glossary](glossary/) | Definitions for all key terms used in this research |
+| [references](references/) | Curated bibliography of authoritative sources |
+| [sbom-examples](sbom-examples/) | SBOM format examples (CycloneDX, SPDX) and generation guide |

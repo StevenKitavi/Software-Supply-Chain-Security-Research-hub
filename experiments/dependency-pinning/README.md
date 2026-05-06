@@ -9,7 +9,7 @@ permalink: /experiments/dependency-pinning/
 # Experiment: Automated Dependency Pinning
 
 **Purpose:** Demonstrate and automate dependency pinning across npm and Python projects.  
-**Threat addressed:** [Dependency Confusion](../../threats/dependency-confusion.md)  
+**Threat addressed:** [Dependency Confusion](../../threats/dependency-confusion/)  
 **Time to complete:** ~20 minutes  
 **Environment:** macOS or Linux, Docker optional
 

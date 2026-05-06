@@ -9,7 +9,7 @@ permalink: /experiments/container-signing/
 # Experiment: Container Signing with Cosign (Keyless)
 
 **Purpose:** Sign a container image using Sigstore's keyless signing and verify the signature.  
-**Threat addressed:** [Build System Tampering](../../threats/build-system-tampering.md) — detect post-build image modification  
+**Threat addressed:** [Build System Tampering](../../threats/build-system-tampering/) — detect post-build image modification  
 **Time to complete:** ~30 minutes  
 **Environment:** macOS or Linux, Docker required, GitHub account for OIDC
 

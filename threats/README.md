@@ -15,11 +15,11 @@ standardized format: threat summary, SLSA mapping, attack scenario, prerequisite
 
 | File | Threat | SLSA Category | SLSA Level Required |
 |------|--------|--------------|---------------------|
-| [stale-approval-exploitation.md](stale-approval-exploitation.md) | Stale Approval Exploitation | Source Integrity | L2+ |
-| [branch-protection-bypass.md](branch-protection-bypass.md) | Branch Protection Bypass | Source Integrity | L2+ |
-| [dependency-confusion.md](dependency-confusion.md) | Dependency Confusion | Dependency Integrity | L2+ |
-| [build-system-tampering.md](build-system-tampering.md) | Build System Tampering | Build Integrity | L3 |
-| [multi-role-manipulation.md](multi-role-manipulation.md) | Multi-Role Manipulation | Source Integrity | L2+ |
+| [stale-approval-exploitation](stale-approval-exploitation/) | Stale Approval Exploitation | Source Integrity | L2+ |
+| [branch-protection-bypass](branch-protection-bypass/) | Branch Protection Bypass | Source Integrity | L2+ |
+| [dependency-confusion](dependency-confusion/) | Dependency Confusion | Dependency Integrity | L2+ |
+| [build-system-tampering](build-system-tampering/) | Build System Tampering | Build Integrity | L3 |
+| [multi-role-manipulation](multi-role-manipulation/) | Multi-Role Manipulation | Source Integrity | L2+ |
 
 ## SLSA Threat Categories (v1.2)
 

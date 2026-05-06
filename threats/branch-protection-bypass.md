@@ -12,7 +12,7 @@ nav_order: 2
 **SLSA Threat Category:** A — Submit unauthorized change to source repository  
 **Minimum SLSA Level to Mitigate:** Level 2  
 **Severity:** Critical  
-**Mitigation:** [branch-protection-hardening.md](../mitigations/branch-protection-hardening.md)
+**Mitigation:** [branch-protection-hardening](../mitigations/branch-protection-hardening/)
 
 ---
 
@@ -96,7 +96,7 @@ without triggering review processes.
 
 ## Mitigation
 
-See [branch-protection-hardening.md](../mitigations/branch-protection-hardening.md).
+See [branch-protection-hardening](../mitigations/branch-protection-hardening/).
 
 **Quick summary:**
 - Enable "Restrict who can dismiss pull request reviews"

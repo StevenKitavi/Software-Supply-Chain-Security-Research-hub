@@ -12,7 +12,7 @@ nav_order: 5
 **SLSA Threat Category:** A — Submit unauthorized change to source repository; F — Bypass CI/CD policy  
 **Minimum SLSA Level to Mitigate:** Level 2 (two-party review requirement)  
 **Severity:** High  
-**Mitigation:** [branch-protection-hardening.md](../mitigations/branch-protection-hardening.md)
+**Mitigation:** [branch-protection-hardening](../mitigations/branch-protection-hardening/)
 
 ---
 
@@ -106,7 +106,7 @@ no anomaly detection on review turnaround time.
 
 ## Mitigation
 
-See [branch-protection-hardening.md](../mitigations/branch-protection-hardening.md).
+See [branch-protection-hardening](../mitigations/branch-protection-hardening/).
 
 **Quick summary:**
 - Enable "Prevent self-approval" in GitHub Enterprise or enforce via CODEOWNERS

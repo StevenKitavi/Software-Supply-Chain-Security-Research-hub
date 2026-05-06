@@ -46,12 +46,12 @@ Developer → [A] → Source Repository → [B] → Build System → [C,D] → P
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Stale Approval Exploitation | [stale-approval-exploitation.md](../threats/stale-approval-exploitation.md) | L2+ |
-| Branch Protection Bypass | [branch-protection-bypass.md](../threats/branch-protection-bypass.md) | L2+ |
-| Multi-Role Manipulation | [multi-role-manipulation.md](../threats/multi-role-manipulation.md) | L2+ |
+| Stale Approval Exploitation | [stale-approval-exploitation](../threats/stale-approval-exploitation/) | L2+ |
+| Branch Protection Bypass | [branch-protection-bypass](../threats/branch-protection-bypass/) | L2+ |
+| Multi-Role Manipulation | [multi-role-manipulation](../threats/multi-role-manipulation/) | L2+ |
 
 **Mitigations:**
-- [Branch Protection Hardening](../mitigations/branch-protection-hardening.md)
+- [Branch Protection Hardening](../mitigations/branch-protection-hardening/)
 - Signed commits (`git commit -S`)
 - CODEOWNERS enforcement
 
@@ -87,7 +87,7 @@ and be detectable through monitoring.
 | Developer uses local Makefile variant that skips tests | L3 (control plane enforces official instructions) |
 | CI workflow modified to skip security scans | L2+ (with branch protection on workflow files) |
 
-**Mitigation:** [Branch Protection Hardening](../mitigations/branch-protection-hardening.md) — CODEOWNERS for `.github/workflows/`
+**Mitigation:** [Branch Protection Hardening](../mitigations/branch-protection-hardening/) — CODEOWNERS for `.github/workflows/`
 
 ---
 
@@ -97,13 +97,13 @@ and be detectable through monitoring.
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Build System Tampering | [build-system-tampering.md](../threats/build-system-tampering.md) | L3 |
-| Cache Poisoning | [build-system-tampering.md](../threats/build-system-tampering.md) | L3 |
-| Compromised Self-Hosted Runner | [build-system-tampering.md](../threats/build-system-tampering.md) | L3 (or avoid self-hosted runners) |
+| Build System Tampering | [build-system-tampering](../threats/build-system-tampering/) | L3 |
+| Cache Poisoning | [build-system-tampering](../threats/build-system-tampering/) | L3 |
+| Compromised Self-Hosted Runner | [build-system-tampering](../threats/build-system-tampering/) | L3 (or avoid self-hosted runners) |
 
 **Mitigations:**
 - Use GitHub-hosted or GitLab.com shared runners (not self-hosted) where possible
-- [Container Signing](../mitigations/container-signing.md) — detect tampering post-build
+- [Container Signing](../mitigations/container-signing/) — detect tampering post-build
 - SLSA Level 3 platform isolation (GitLab 18.3+ experimental, slsa-github-generator)
 
 ---
@@ -114,14 +114,14 @@ and be detectable through monitoring.
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Dependency Confusion | [dependency-confusion.md](../threats/dependency-confusion.md) | L2+ (with pinning) |
+| Dependency Confusion | [dependency-confusion](../threats/dependency-confusion/) | L2+ (with pinning) |
 | Typosquatting | (planned) | L2+ (with hash verification) |
 | Transitive dependency attack | (planned) | L2+ (with lockfile) |
 | XZ Utils-style maintainer takeover | (planned) | L2+ (combined with manual audit) |
 
 **Mitigations:**
-- [Dependency Pinning](../mitigations/dependency-pinning.md)
-- [Lockfile Enforcement](../mitigations/lockfile-enforcement.md)
+- [Dependency Pinning](../mitigations/dependency-pinning/)
+- [Lockfile Enforcement](../mitigations/lockfile-enforcement/)
 - OSV-Scanner / Grype for continuous vulnerability scanning
 - Dependency Review Action for PR gating
 

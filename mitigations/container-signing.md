@@ -9,7 +9,7 @@ nav_order: 4
 
 **Version:** 0.1.0  
 **Date Added:** 2026-05-06  
-**Mitigates:** [Build System Tampering](../threats/build-system-tampering.md), container registry attacks, image substitution  
+**Mitigates:** [Build System Tampering](../threats/build-system-tampering/), container registry attacks, image substitution  
 **SLSA Level Supported:** 2–3  
 **Tools:** Cosign (Sigstore), Notation (CNCF), Docker Content Trust
 

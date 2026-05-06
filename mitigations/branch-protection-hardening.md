@@ -10,9 +10,9 @@ nav_order: 1
 **Version:** 0.1.0  
 **Date Added:** 2026-05-06  
 **Mitigates:**  
-- [Stale Approval Exploitation](../threats/stale-approval-exploitation.md)  
-- [Branch Protection Bypass](../threats/branch-protection-bypass.md)  
-- [Multi-Role Manipulation](../threats/multi-role-manipulation.md)  
+- [Stale Approval Exploitation](../threats/stale-approval-exploitation/)  
+- [Branch Protection Bypass](../threats/branch-protection-bypass/)  
+- [Multi-Role Manipulation](../threats/multi-role-manipulation/)  
 **SLSA Level Supported:** 2 (Source Track — Strong)
 
 ---

@@ -110,7 +110,7 @@ From [SLSA v1.2 Build Requirements — Isolated](https://slsa.dev/spec/v1.2/buil
 4. **All provenance fields are set by the control plane**, not by user-defined steps
 
 GitLab's experimental SLSA Level 3 implementation uses a separate attestation service running
-outside the user's job container. See [gitlab-slsa-compliance.md](../assessments/gitlab-slsa-compliance.md).
+outside the user's job container. See [gitlab-slsa-compliance](../assessments/gitlab-slsa-compliance/).
 
 ---
 

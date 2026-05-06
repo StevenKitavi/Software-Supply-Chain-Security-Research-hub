@@ -9,7 +9,7 @@ permalink: /experiments/gitlab-ci-slsa/
 # Experiment: GitLab CI/CD — SLSA Level 2 Provenance + Cosign Image Signing
 
 **Purpose:** Configure a GitLab CI pipeline to generate SLSA Level 2 provenance for artifacts and sign container images by digest using the official GitLab Cosign template.  
-**Threat addressed:** [Build System Tampering](../../threats/build-system-tampering.md)  
+**Threat addressed:** [Build System Tampering](../../threats/build-system-tampering/)  
 **Platform:** GitLab.com (free tier supported)  
 **Official template:** [`Cosign.gitlab-ci.yml`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Cosign.gitlab-ci.yml)  
 **Time to complete:** ~30 minutes

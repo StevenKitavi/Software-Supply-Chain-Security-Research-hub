@@ -15,10 +15,10 @@ Each document includes implementation steps, code examples, and verification pro
 
 | File | Mitigates | Primary Threats |
 |------|-----------|-----------------|
-| [branch-protection-hardening.md](branch-protection-hardening.md) | Unauthorized code changes | Stale Approval Exploitation, Branch Protection Bypass, Multi-Role Manipulation |
-| [dependency-pinning.md](dependency-pinning.md) | Dependency integrity failures | Dependency Confusion, typosquatting |
-| [lockfile-enforcement.md](lockfile-enforcement.md) | Lockfile tampering / drift | Dependency Confusion, cache poisoning |
-| [container-signing.md](container-signing.md) | Container image tampering | Build System Tampering, registry attacks |
+| [branch-protection-hardening](branch-protection-hardening/) | Unauthorized code changes | Stale Approval Exploitation, Branch Protection Bypass, Multi-Role Manipulation |
+| [dependency-pinning](dependency-pinning/) | Dependency integrity failures | Dependency Confusion, typosquatting |
+| [lockfile-enforcement](lockfile-enforcement/) | Lockfile tampering / drift | Dependency Confusion, cache poisoning |
+| [container-signing](container-signing/) | Container image tampering | Build System Tampering, registry attacks |
 
 ## Defense-in-Depth Approach
 
