@@ -1,9 +1,15 @@
 // _sass/custom/setup.scss — runs BEFORE just-the-docs compiles its SCSS
 // Variable overrides here beat the theme's defaults.
-// Note: $content-width must stay as a px value — the theme does px+% arithmetic.
-// Full-width layout is handled via CSS max-width: none !important in custom.scss.
+//
+// just-the-docs 0.12.0 changed $content-width default to 50rem.
+// The theme does SCSS arithmetic: $nav-width + $content-width — both MUST share
+// the same unit (px). Set $content-width to px here so the arithmetic works.
+// Visual full-width is applied separately via max-width: none !important in custom.scss.
 
-// Sidebar width
+// Must be px — same unit as $nav-width so SCSS arithmetic $nav-width + $content-width works
+$content-width: 800px;
+
+// Sidebar width (px — matches $content-width unit)
 $nav-width: 280px;
 
 // Typography base
