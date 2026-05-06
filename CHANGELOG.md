@@ -1,3 +1,10 @@
+---
+layout: default
+title: Changelog
+nav_order: 7
+permalink: /changelog/
+---
+
 # Changelog
 
 All notable research updates, new documents, and experiment additions are documented here.

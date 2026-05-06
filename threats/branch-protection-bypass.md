@@ -1,3 +1,10 @@
+---
+layout: default
+title: Branch Protection Bypass
+parent: Threat Analysis
+nav_order: 2
+---
+
 # Threat: Branch Protection Bypass
 
 **Version:** 0.1.0  

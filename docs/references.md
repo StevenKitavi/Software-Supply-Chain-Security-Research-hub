@@ -1,3 +1,10 @@
+---
+layout: default
+title: References
+parent: Documentation
+nav_order: 4
+---
+
 # References
 
 Curated bibliography of authoritative sources for this research. Organized by category.

@@ -1,3 +1,11 @@
+---
+layout: default
+title: Container Signing
+parent: Experiments
+nav_order: 2
+permalink: /experiments/container-signing/
+---
+
 # Experiment: Container Signing with Cosign (Keyless)
 
 **Purpose:** Sign a container image using Sigstore's keyless signing and verify the signature.  

@@ -1,3 +1,11 @@
+---
+layout: default
+title: Dependency Pinning
+parent: Experiments
+nav_order: 1
+permalink: /experiments/dependency-pinning/
+---
+
 # Experiment: Automated Dependency Pinning
 
 **Purpose:** Demonstrate and automate dependency pinning across npm and Python projects.  

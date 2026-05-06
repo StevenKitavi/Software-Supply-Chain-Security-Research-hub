@@ -1,3 +1,11 @@
+---
+layout: default
+title: Mitigations
+nav_order: 3
+has_children: true
+permalink: /mitigations/
+---
+
 # Mitigations
 
 This directory contains practical, reproducible mitigation strategies for supply chain threats.

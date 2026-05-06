@@ -1,3 +1,11 @@
+---
+layout: default
+title: Threat Analysis
+nav_order: 2
+has_children: true
+permalink: /threats/
+---
+
 # Threats
 
 This directory documents individual software supply chain threat scenarios. Each file follows a

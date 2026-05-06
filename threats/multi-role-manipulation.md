@@ -1,3 +1,10 @@
+---
+layout: default
+title: Multi-Role Manipulation
+parent: Threat Analysis
+nav_order: 5
+---
+
 # Threat: Multi-Role Manipulation
 
 **Version:** 0.1.0  

@@ -1,0 +1,72 @@
+title: "Software Supply Chain Security Research Hub"
+description: "Independent research on the SLSA framework, supply chain threats, and practical mitigations."
+baseurl: "/Software-Supply-Chain-Security-Research-hub"
+url: "https://stevenkitavi.github.io"
+
+# Theme
+theme: just-the-docs
+
+# Colour scheme: "light" | "dark"
+color_scheme: dark
+
+# Search
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 3
+  preview_words_before: 5
+  preview_words_after: 10
+  tokenizer_separator: /[\s\-/]+/
+  rel_url: true
+  button: false
+
+# Navigation
+nav_sort: order   # use nav_order front matter (not alpha)
+
+# Auxiliary links (top-right header)
+aux_links:
+  "GitHub ↗":
+    - "https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub"
+aux_links_new_tab: true
+
+# Footer
+footer_content: >-
+  Content licensed under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.
+  Research by Steven Kitavi.
+
+# Back to top link
+back_to_top: true
+back_to_top_text: "Back to top"
+
+# Last edit timestamp
+last_edit_time_format: "%B %e, %Y"
+
+# Kramdown / syntax highlighting
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# Plugins (whitelisted by GitHub Pages)
+plugins:
+  - jekyll-seo-tag
+
+# Exclude non-page files from Jekyll build
+exclude:
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "vendor/"
+  - "*.sh"
+  - "experiments/**/*.sh"
+  - "# SLSA level 3 provenance attestations.md"
+  - "# Supply-chain Levels for Software Artif.md"
+  - "*.example"
+  - ".git/"
+  - "node_modules/"

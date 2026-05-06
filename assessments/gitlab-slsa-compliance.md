@@ -1,3 +1,10 @@
+---
+layout: default
+title: GitLab SLSA Compliance
+parent: Assessments
+nav_order: 2
+---
+
 # Assessment: GitLab CI/CD — SLSA Compliance Walkthrough
 
 **Version:** 0.1.0  

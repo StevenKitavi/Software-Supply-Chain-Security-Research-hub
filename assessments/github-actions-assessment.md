@@ -1,3 +1,10 @@
+---
+layout: default
+title: GitHub Actions Assessment
+parent: Assessments
+nav_order: 3
+---
+
 # Assessment: GitHub Actions — Supply Chain Security Analysis
 
 **Version:** 0.1.0  

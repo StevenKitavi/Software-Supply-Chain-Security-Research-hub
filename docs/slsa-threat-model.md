@@ -1,3 +1,10 @@
+---
+layout: default
+title: SLSA Threat Model
+parent: Documentation
+nav_order: 2
+---
+
 # SLSA Threat Model — Research Mapping
 
 **Version:** 0.1.0  

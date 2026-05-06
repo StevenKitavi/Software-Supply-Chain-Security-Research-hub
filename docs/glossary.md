@@ -1,3 +1,10 @@
+---
+layout: default
+title: Glossary
+parent: Documentation
+nav_order: 3
+---
+
 # Glossary
 
 Key terms used throughout this research. Definitions are aligned with SLSA v1.2, NIST SSDF, and industry standards.

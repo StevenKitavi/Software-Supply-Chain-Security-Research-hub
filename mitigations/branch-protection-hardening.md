@@ -1,3 +1,10 @@
+---
+layout: default
+title: Branch Protection Hardening
+parent: Mitigations
+nav_order: 1
+---
+
 # Mitigation: Branch Protection Hardening
 
 **Version:** 0.1.0  

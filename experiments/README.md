@@ -1,3 +1,11 @@
+---
+layout: default
+title: Experiments
+nav_order: 6
+has_children: true
+permalink: /experiments/
+---
+
 # Experiments
 
 Reproducible scripts, CI/CD workflows, and isolated test environments for supply chain security research.

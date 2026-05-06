@@ -1,3 +1,10 @@
+---
+layout: default
+title: Methodology
+parent: Documentation
+nav_order: 1
+---
+
 # Research Methodology
 
 **Version:** 0.1.0  

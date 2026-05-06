@@ -1,3 +1,11 @@
+---
+layout: default
+title: GitLab CI SLSA
+parent: Experiments
+nav_order: 3
+permalink: /experiments/gitlab-ci-slsa/
+---
+
 # Experiment: GitLab CI/CD — SLSA Level 2 Provenance + Cosign Image Signing
 
 **Purpose:** Configure a GitLab CI pipeline to generate SLSA Level 2 provenance for artifacts and sign container images by digest using the official GitLab Cosign template.  

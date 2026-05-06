@@ -1,3 +1,10 @@
+---
+layout: default
+title: Dependency Pinning
+parent: Mitigations
+nav_order: 2
+---
+
 # Mitigation: Dependency Pinning
 
 **Version:** 0.1.0  

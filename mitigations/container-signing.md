@@ -1,3 +1,10 @@
+---
+layout: default
+title: Container Signing
+parent: Mitigations
+nav_order: 4
+---
+
 # Mitigation: Container Image Signing
 
 **Version:** 0.1.0  

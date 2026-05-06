@@ -1,3 +1,11 @@
+---
+layout: default
+title: Assessments
+nav_order: 4
+has_children: true
+permalink: /assessments/
+---
+
 # Assessments
 
 In-depth analysis of build platforms, frameworks, and real-world incidents from a supply chain security perspective.

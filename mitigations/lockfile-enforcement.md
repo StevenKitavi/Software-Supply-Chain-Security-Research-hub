@@ -1,3 +1,10 @@
+---
+layout: default
+title: Lockfile Enforcement
+parent: Mitigations
+nav_order: 3
+---
+
 # Mitigation: Lockfile Enforcement
 
 **Version:** 0.1.0  

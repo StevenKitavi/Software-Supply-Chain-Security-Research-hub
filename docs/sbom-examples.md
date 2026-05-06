@@ -1,3 +1,10 @@
+---
+layout: default
+title: SBOM Examples
+parent: Documentation
+nav_order: 5
+---
+
 # SBOM Examples and Generation Guide
 
 **Version:** 0.1.0  

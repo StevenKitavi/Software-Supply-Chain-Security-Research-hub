@@ -1,3 +1,11 @@
+---
+layout: default
+title: Documentation
+nav_order: 5
+has_children: true
+permalink: /docs-hub/
+---
+
 # Docs
 
 Supporting documentation: research methodology, the SLSA threat model mapping, glossary of key terms, curated references, and SBOM examples.
