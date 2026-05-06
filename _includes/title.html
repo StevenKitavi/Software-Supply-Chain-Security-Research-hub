@@ -1,0 +1,30 @@
+<!--
+  Custom site header logo/branding — replaces the plain site title.
+  Just-the-docs picks this up automatically from _includes/components/header.html.
+  We only inject HTML; the surrounding <header> and nav are still rendered by the theme.
+-->
+<span class="site-title" style="
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #e2e8f0;
+">
+  <span style="color:#ff2d78;">~/</span>{{ site.title | truncate: 38 }}
+  <span style="
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: #ff2d78;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1.2s step-start infinite;
+  "></span>
+</span>
+
+<style>
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+</style>

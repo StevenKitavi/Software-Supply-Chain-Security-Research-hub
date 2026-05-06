@@ -6,7 +6,7 @@ url: "https://stevenkitavi.github.io"
 # Theme
 theme: just-the-docs
 
-# Colour scheme: "light" | "dark"
+# Colour scheme — dark base; visual overrides come from _sass/custom/custom.scss
 color_scheme: dark
 
 # Search
@@ -28,6 +28,9 @@ aux_links:
   "GitHub ↗":
     - "https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub"
 aux_links_new_tab: true
+
+# Heading anchor links
+heading_anchors: true
 
 # Footer
 footer_content: >-
