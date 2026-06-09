@@ -161,7 +161,8 @@ Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-express
 # Install Grype
 brew install grype   # macOS
 
-# Scan a container image directly
+# Scan a container image directly, fast
+
 grype ghcr.io/your-org/your-app:latest
 
 # Scan from an SBOM (faster, offline capable)
