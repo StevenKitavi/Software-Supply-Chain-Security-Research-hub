@@ -6,7 +6,7 @@ nav_order: 2
 permalink: /experiments/container-signing/
 ---
 
-# Experiment: Container Signing with Cosign (Keyless)
+# Experiment: Container Signing with Cosign (Keyless) - Prefered to eliminate Key management overhead 
 
 **Purpose:** Sign a container image using Sigstore's keyless signing and verify the signature.  
 **Threat addressed:** [Build System Tampering](../../threats/build-system-tampering/) — detect post-build image modification  
