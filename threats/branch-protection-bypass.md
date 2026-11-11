@@ -15,6 +15,17 @@ permalink: /threats/branch-protection-bypass/
 **Severity:** Critical  
 **Mitigation:** [branch-protection-hardening](../mitigations/branch-protection-hardening/)
 
+## Risk register
+
+The August 2025 register splits this into two rows.
+
+| Row | Impact | Likelihood | Inherent | Recorded control | Effectiveness |
+|-----|--------|------------|----------|------------------|---------------|
+| Inconsistent rules across repositories | High (4) | Moderate (3) | 12 | Enforce branch protection on every repository | Not adequate. Owner: SecOps |
+| Organisation administrator bypass | Very high (5) | Moderate (3) | 15 | GitHub access via the identity provider, with MFA | Satisfactory |
+
+The second row has no further remediation in the register. The first row's remediation is to measure and enforce the rules on every repository, including the "enforce for administrators" setting.
+
 ---
 
 ## Summary

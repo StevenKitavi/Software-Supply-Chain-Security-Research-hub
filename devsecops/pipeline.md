@@ -36,6 +36,53 @@ Every job starts with `step-security/harden-runner` in audit mode, so outbound c
 
 Pull requests stop before registry publish, signing, attestation, host changes, and deploy. Those jobs are limited to `main` and `master`.
 
+## Snippets
+
+Secret scanning is a required predecessor. Nothing else in the pipeline is allowed to start until that reusable workflow finishes.
+
+```yaml
+secrets:
+  name: "0. Secret Scan"
+  uses: ./.github/workflows/gitleaks.yml
+  secrets: inherit
+  permissions:
+    contents: read
+
+build:
+  name: "1. Build"
+  runs-on: ubuntu-latest
+  needs: secrets
+```
+
+The image is published only after compile, test, CodeQL, and both filesystem scans have finished. Deploy waits on the image path and the host path together.
+
+```yaml
+docker:
+  name: "4. Docker Build"
+  needs: [build, test, codeql, grype, trivy-sca]
+
+deploy:
+  name: "9. Deploy"
+  needs:
+    - trivy
+    - verify
+    - syft
+    - infrastructure-hardening
+    - docker-install
+    - docker-cis-harden
+  if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
+  environment: deployment
+```
+
+Every job audits outbound calls from the runner before it does any other work. Audit mode records destinations. It does not block them.
+
+```yaml
+- name: Harden the runner (Audit all outbound calls)
+  uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+  with:
+    egress-policy: audit
+```
+
 ## Gates
 
 Docker build does not start until the build, tests, CodeQL, and both filesystem SCA jobs have finished. Deploy does not start until four independent results exist:

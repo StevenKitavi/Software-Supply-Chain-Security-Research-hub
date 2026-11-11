@@ -15,6 +15,19 @@ permalink: /threats/build-system-tampering/
 **Severity:** Critical  
 **Mitigation:** See [SLSA Level 3 controls](../assessments/slsa-levels-analysis.md#level-3)
 
+## Risk register
+
+The August 2025 register breaks this threat into narrower rows, each with its own page:
+
+| Register row | Inherent | Page |
+|--------------|----------|------|
+| Build tool compromise | 8 | [build-tool-compromise](build-tool-compromise/) |
+| Build environment isolation | 6 | [build-isolation](build-isolation/) |
+| Credential exposure during the build | 20 | [build-credential-exposure](build-credential-exposure/) |
+| Build log credential leakage | 12 | [build-credential-exposure](build-credential-exposure/) |
+| Privileged build escalation | 15 | [privileged-build-access](privileged-build-access/) |
+| Tampering in the gap before signing | 15 | [artifact-tampering-window](artifact-tampering-window/) |
+
 ---
 
 ## Summary

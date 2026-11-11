@@ -20,8 +20,10 @@ Research versioning follows [Semantic Versioning](https://semver.org/): MAJOR.MI
 ## [0.2.0] — 2026-11-11
 
 ### Added
-- `/devsecops/` section introducing the controls on [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET): pipeline stages, source and repository controls, scanning, artifact integrity, and infrastructure hardening
+- `/devsecops/` section introducing the controls on [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET): pipeline stages, source and repository controls, scanning, artifact integrity, and infrastructure hardening, with snippets from those workflows
 - Home page card and finding for that pipeline
+- Threat pages for the August 2025 SLSA risk register (Stephen Nzau): artifact integrity, secrets, third-party actions, build tools, insider threat, vulnerable dependencies, build isolation, untrusted CI triggers, credential exposure, install scripts, privileged build identity, and the gap between build and signature
+- Risk-register index of all 21 scored rows, and register scores on the five original threat write-ups
 
 ---
 

@@ -12,29 +12,79 @@ After the image is in GHCR, three jobs describe it and one job checks those desc
 
 ## Syft SBOM
 
-`syft.yml` generates a Syft SBOM for the pushed image, uploads it as an artifact, and attaches an SBOM attestation with `actions/attest-sbom`. The attestation is bound to the image name and digest returned by the Docker build. That gives a consumer a list of components and a signed statement that this workflow produced that list for those bytes.
+Syft writes SPDX and CycloneDX from the image that was just pushed, stores both as artifacts, and attests the SPDX document to the image digest.
+
+{% raw %}
+```yaml
+- name: Generate SBOM (SPDX JSON)
+  run: |
+    syft ${{ inputs.image-ref }} \
+      -o spdx-json=sbom.spdx.json \
+      -o cyclonedx-json=sbom.cyclonedx.json
+
+- name: Attest SBOM to image
+  uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
+  with:
+    subject-name: ${{ steps.prep.outputs.subject-name }}
+    subject-digest: ${{ steps.prep.outputs.subject-digest }}
+    sbom-path: sbom.spdx.json
+```
+{% endraw %}
+
+The attest step runs only on `main` or `master`, and only when both the image name and the digest are present. A tag is stripped from the subject name before the statement is written.
 
 ## Keyless Cosign
 
-`cosign.yml` signs with Sigstore keyless signing. The job requests `id-token: write` so GitHub Actions can mint an OIDC identity. There is no long-lived signing key in the repository. Verification later checks that identity:
+Cosign requests an OIDC token and signs the digest. The following verify step accepts a certificate only when GitHub Actions issued it for a workflow in this repository.
 
-- OIDC issuer `https://token.actions.githubusercontent.com`
-- certificate identity matching this repository's workflow path
+{% raw %}
+```yaml
+permissions:
+  id-token: write
 
-The digest is the subject. A tag can move. The signature is only meaningful for the digest that was signed.
+- name: Sign image with Cosign (keyless)
+  run: cosign sign --yes "${{ inputs.image-digest }}"
+
+- name: Verify signature
+  run: |
+    cosign verify \
+      --certificate-identity-regexp="https://github.com/${{ github.repository }}/.github/workflows/" \
+      --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+      "${{ inputs.image-digest }}"
+```
+{% endraw %}
+
+There is no signing key in the repository. The signature is bound to the digest that was passed in. If the digest is missing, the workflow falls back to the tag, which is a weaker subject because a tag can move.
 
 ## SLSA provenance
 
-`slsa.yml` normalizes the image name (no tag) and the digest (`sha256:…`), logs in to GHCR, and runs `actions/attest-build-provenance` with `push-to-registry: true`. The predicate records how the image was built. This is the same GitHub-native provenance path described in the hub's SLSA level notes, applied here to the WebGoat image.
+The attestation action records the build for that same digest and pushes the statement to GHCR.
+
+{% raw %}
+```yaml
+- name: Attest build provenance (SLSA)
+  uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+  with:
+    subject-name: ${{ steps.prep.outputs.subject-name }}
+    subject-digest: ${{ steps.prep.outputs.subject-digest }}
+    push-to-registry: true
+```
+{% endraw %}
 
 ## Verification before deploy
 
-Stage 8 runs only after both Cosign and the SLSA job have finished. It:
+Stage 8 repeats the checks in a separate job that did not create the image. Deploy needs this job.
 
-1. runs `cosign verify` against the digest, restricted to this repository's workflow identity and the GitHub OIDC issuer
-2. runs `gh attestation verify` against the same image, restricted to this repository
+{% raw %}
+```yaml
+cosign verify \
+  --certificate-identity-regexp="https://github.com/${{ github.repository }}/.github/workflows/" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  "$TARGET"
 
-Deploy needs that job. A published image without a matching signature and provenance attestation does not reach the deploy stage.
+gh attestation verify "$OCI_REF" --repo "${{ github.repository }}"
+```
+{% endraw %}
 
 ## Permissions
 

@@ -12,33 +12,50 @@ On the default branch, a second path runs beside the build. It hardens the deplo
 
 ## Linux baseline
 
-`infrastructure-hardening.yml` installs Ansible on the runner, writes an inventory for the deployment server, and applies two playbooks:
+The OS playbook is the dev-sec role. Fail2ban is a separate playbook with an SSH jail: repeated authentication failures are banned for a long window after a short observation period.
 
-- **Fail2ban** (`Infrastructure/Ansible/fail2ban.yml`) installs Fail2ban and enables an SSH jail so repeated authentication failures are banned.
-- **OS hardening** (`Infrastructure/Ansible/ansible-hardening.yml`) applies the `devsec.hardening.os_hardening` role. The workflow installs the `devsec.hardening` collection first.
+```yaml
+- name: Playbook to harden Linux OS - Baseline.
+  hosts: prod
+  roles:
+    - name: devsec.hardening.os_hardening
+```
 
-This is a baseline for the host that will run the container. It does not patch the application.
+{% raw %}
+```yaml
+- name: Configure SSH Jail
+  ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.d/ssh.conf
+    content: |
+      [sshd]
+      enabled = true
+      port = ssh
+      maxretry = {{ ssh_max_retry }}
+      findtime = {{ ssh_find_time }}
+      bantime = {{ ssh_ban_time }}
+```
+{% endraw %}
+
+The workflow installs the `devsec.hardening` collection on the runner, then runs both playbooks against an inventory built from the deployment-server secret. Pull requests do not run this job.
 
 ## Docker install, then CIS
 
-The host path is ordered:
+`harden-docker-cis.yml` writes a daemon config that turns off inter-container communication and the userland proxy, sets no-new-privileges, and keeps live restore on. InSpec then runs `dev-sec/cis-docker-benchmark` and uploads the HTML and JSON reports. The install job can run the same benchmark first, so the two artifacts are a before and after.
 
-1. **Docker install** (`docker-install.yml`, playbook `install-docker-pure.yml`) installs Docker without the CIS profile. An optional InSpec run of `dev-sec/cis-docker-benchmark` records the pre-hardening result.
-2. **Docker CIS harden** (`docker-cis-harden.yml`, playbook `harden-docker-cis.yml`) then tightens the daemon: inter-container communication disabled, no new privileges, live restore, userland proxy off, iptables managed by Docker, and root-owned daemon configuration. A follow-up InSpec scan writes HTML and JSON artifacts so the before and after can be compared.
+```yaml
+docker_daemon_config:
+  icc: false
+  "live-restore": true
+  "userland-proxy": false
+  "no-new-privileges": true
+  iptables: true
+```
 
-User namespace remapping is a workflow input and defaults off. Turn it on only when the host's user mapping is already planned. It changes which host users own container files.
+User namespace remapping is an input and defaults off. Enable it only when the host user mapping is already planned.
 
 ## Active Directory hardening
 
-`Infrastructure/Ansible/ad-hardening.yml` is a separate Windows playbook. It creates a Group Policy object that:
-
-- disables LLMNR and NetBIOS name resolution
-- requires SMB signing on the client and the server
-- prefers IPv4 over IPv6
-- requires LDAP signing and always-on LDAP channel binding
-- restricts anonymous SAM and share enumeration
-
-The playbook links that GPO to a domain distinguished name that must be changed before use. It targets domain controllers. SMB signing required will break legacy clients that cannot sign. Pilot it before linking the GPO broadly.
+`ad-hardening.yml` creates one Group Policy object. The settings are defensive network and directory controls: LLMNR and NetBIOS name resolution off, SMB signing required on client and server, IPv4 preferred, LDAP signing required, LDAP channel binding always, and anonymous SAM and share enumeration restricted. The playbook links that GPO to a domain name that has to be changed before use. SMB signing required will break clients that cannot sign, so the GPO belongs on a pilot OU first.
 
 ## Deploy
 

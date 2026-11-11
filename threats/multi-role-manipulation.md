@@ -15,6 +15,17 @@ permalink: /threats/multi-role-manipulation/
 **Severity:** High  
 **Mitigation:** [branch-protection-hardening](../mitigations/branch-protection-hardening/)
 
+## Risk register
+
+The August 2025 register scores two variants. Both list identity-provider access plus MFA as the current control, rated satisfactory, and neither lists a further remediation action.
+
+| Actor | Impact | Likelihood | Inherent | Owner |
+|-------|--------|------------|----------|-------|
+| Repository admin who can self-approve | High (4) | Moderate (3) | 12 | IT |
+| Organisation administrator who can bypass branch protection | Very high (5) | Low (2) | 10 | SecOps |
+
+MFA reduces the chance that the account is stolen. It does not by itself stop the person who already holds both roles. The control that addresses the action is still two-party review with administrators included.
+
 ---
 
 ## Summary

@@ -16,6 +16,10 @@ permalink: /threats/dependency-confusion/
 **CVE Reference:** Widely demonstrated in 2021 by Alex Birsan (35+ companies affected)  
 **Mitigation:** [dependency-pinning](../mitigations/dependency-pinning/)
 
+## Risk register
+
+This page is the namespace-confusion case. The August 2025 register's "Supply Chain Dependency Risk" is the broader case of shipping known-vulnerable dependencies, scored impact High (4) × likelihood High (4) = 16, with scanning, SBOMs, Dependabot, and merge blocking already rated strong. That write-up is [vulnerable dependencies](vulnerable-dependencies/). The remediation still listed there is dependency pinning, which is the control on this page.
+
 ---
 
 ## Summary

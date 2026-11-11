@@ -12,20 +12,70 @@ Scanning is split on purpose. Filesystem tools look at source and lockfiles befo
 
 ## Grype and Trivy SCA
 
-After the build, two jobs run in parallel:
+Grype restores and publishes the .NET project first so the scanner sees the dependency graph, then writes SARIF for the Security tab.
 
-- **Grype** (`grype.yml`) scans the repository path, uploads SARIF to code scanning, and keeps a count of high and critical findings.
-- **Trivy SCA** (`trivy-sca.yml`) scans the filesystem for `CRITICAL` and `HIGH`, uploads SARIF, and stores the report as an artifact.
+{% raw %}
+```yaml
+- name: Run Grype (SARIF) - source
+  run: |
+    grype "dir:${{ inputs.path }}" \
+      -o sarif \
+      --file results.sarif
 
-Both are inputs to the Docker build job. A later image scan does not replace them: a vulnerable package that never gets copied into the image still should not be merged, and an image can contain OS packages the source scan never sees.
+- name: Upload Grype SARIF to Code Scanning
+  uses: github/codeql-action/upload-sarif@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
+  with:
+    sarif_file: results.sarif
+    category: grype-sca
+```
+{% endraw %}
+
+Trivy scans the filesystem for high and critical findings, counts them, and fails the job when the count reaches the threshold passed in by the main pipeline. The table and SARIF outputs stay available either way. `ignore-unfixed: true` keeps the gate on vulnerabilities that have a fix.
+
+{% raw %}
+```yaml
+- name: Run Trivy SCA (JSON)
+  uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+  with:
+    scan-type: fs
+    format: json
+    output: trivy-sca-results.json
+    exit-code: "0"
+    ignore-unfixed: true
+    severity: ${{ inputs.severity }}
+
+- name: Check vulnerability threshold
+  run: |
+    COUNT=$(jq '[.Results[]?.Vulnerabilities // [] | .[]
+      | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' \
+      trivy-sca-results.json)
+    if [ "$COUNT" -ge "$THRESHOLD" ]; then
+      exit 1
+    fi
+```
+{% endraw %}
+
+The image scan in `trivy.yml` uses the same pattern with `scan-type: image` and the reference produced by the Docker job. Deploy waits on that job, so a clean source scan is not treated as a clean image.
 
 ## CodeQL
 
-`codeql.yml` initializes CodeQL for the .NET codebase, autobuilds, and analyzes. The main pipeline calls it as stage 3 and waits for it before `dotnet.yml` pushes an image. The same workflow also runs on the Monday schedule so findings are not limited to days when someone pushes.
+CodeQL builds a database for C# with the security-and-quality query suite, then uploads the analysis. The main pipeline waits for this before it pushes an image.
 
-## Trivy image scan
+```yaml
+- name: Initialize CodeQL
+  uses: github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+  with:
+    languages: csharp
+    queries: security-and-quality
 
-Stage 5 (`trivy.yml`) runs only after the image has been built and pushed. It receives the image reference from the Docker job and scans that image, again uploading SARIF. Deploy waits on this job. A clean filesystem scan is not treated as a clean image.
+- name: Autobuild
+  uses: github/codeql-action/autobuild@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+
+- name: Perform CodeQL Analysis
+  uses: github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+  with:
+    category: "/language:csharp"
+```
 
 ## What the scans do not do
 

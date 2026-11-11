@@ -12,42 +12,105 @@ These controls run before or beside the build. They limit what can land on the d
 
 ## Secret scanning
 
-Stage 0 calls `gitleaks.yml` and must succeed before build or infrastructure jobs start. The same scanner is also a pre-commit hook (Gitleaks v8.30.1) in `.pre-commit-config.yaml`, next to shellcheck, eslint, trailing-whitespace, and end-of-file checks. The hook catches a secret on the developer machine. The workflow catches one that was committed anyway, including history checked out with full fetch depth.
+Gitleaks checks out full history, so a secret that was committed and later deleted is still in scope. The workflow is stage 0 of the main pipeline.
+
+{% raw %}
+```yaml
+- name: Checkout (full history)
+  uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    fetch-depth: 0
+
+- name: Run Gitleaks
+  uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+{% endraw %}
+
+The same scanner is a local hook, so the developer sees it before the push.
+
+```yaml
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+```
 
 ## Dependency review
 
-`dependency-review.yml` runs on pull requests. It diffs dependency manifests and reports known-vulnerable versions introduced by the change. When the check is required, that pull request cannot merge. This is separate from the later Grype and Trivy scans, which look at the tree after it is already on the branch.
+The pull-request workflow diffs manifests and reports known-vulnerable versions added by that change. It blocks the merge only when the check is required.
+
+```yaml
+- name: Dependency Review
+  uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+```
 
 ## Dependabot
 
-`.github/dependabot.yml` opens update pull requests for four ecosystems:
+NuGet in the application project is updated daily. The SDK manifest is weekly and ignores major and minor bumps, so language upgrades stay intentional.
 
-| Ecosystem | Path | Cadence |
-|-----------|------|---------|
-| NuGet | `WebGoat.NET/` | daily |
-| .NET SDK | repository root | weekly, patch only |
-| GitHub Actions | repository root | daily |
-| Docker | repository root | daily |
+```yaml
+- package-ecosystem: nuget
+  directory: /WebGoat.NET
+  schedule:
+    interval: daily
 
-SDK updates ignore major and minor bumps so the language version moves only on patch. Actions and Docker base images move daily because those are the usual place a pinned digest or action tag goes stale.
+- package-ecosystem: "dotnet-sdk"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+    day: "monday"
+  ignore:
+    - dependency-name: "*"
+      update-types:
+        - "version-update:semver-major"
+        - "version-update:semver-minor"
+```
 
 ## Branch protection
 
-`.github/protector.yml` is applied by `enforce-protection.yml` through `m19c/protector`. The intended rules:
+`protector.yml` is the desired ruleset: no force-push, two reviews including code owners, stale reviews dismissed, and administrators included. `enforce-protection.yml` applies that file when it changes.
 
-- no force-push and no branch deletion
-- two approving reviews, including code owners
-- stale reviews dismissed when new commits arrive
-- rules enforced for administrators
-- required status checks must be strict (branch up to date)
-- linear history
+```yaml
+allowsDeletions: false
+allowsForcePushes: false
+requiresApprovingReviews: true
+requiredApprovingReviewCount: 2
+requiresCodeOwnerReviews: true
+dismissesStaleReviews: true
+isAdminEnforced: true
+requiresStatusChecks: true
+requiresStrictStatusChecks: true
+```
 
-That directly matches the stale-approval and branch-protection threats already documented in this hub. The status-check context in the file has to match the real job name or the rule protects nothing.
+{% raw %}
+```yaml
+- name: Apply branch protection
+  uses: m19c/protector@v1
+  with:
+    token: ${{ secrets.PROTECTOR_TOKEN }}
+```
+{% endraw %}
+
+The status-check name in `protector.yml` has to match a real job. A rule that names a check the pipeline never reports does not gate anything.
 
 ## OpenSSF Scorecard
 
-`scorecard.yml` runs on the default branch, on branch-protection events, and weekly. It publishes a SARIF result to code scanning. The README badge points at the public Scorecard viewer for this repository. Scorecard is a posture check (branch protection, maintenance, pinned dependencies, dangerous workflows). It does not replace the scanners in the main pipeline.
+Scorecard publishes a SARIF result and, on a public repository, the score that backs the README badge. Checkout does not persist credentials.
+
+```yaml
+- name: Run analysis
+  uses: ossf/scorecard-action@f49aabe0b5af0936a0987cfb85d86b75731b0186 # v2.4.1
+  with:
+    results_file: results.sarif
+    results_format: sarif
+    publish_results: true
+```
 
 ## Pinned actions
 
-Workflows pin third-party actions to a commit SHA and keep the version in a trailing comment. Dependabot can still propose updates. A tag such as `@v1` is not what the pipeline runs.
+Third-party actions are pinned to a commit SHA. The version tag is only a comment so a reader can see which release that SHA came from. Dependabot can still open an update. A floating tag is not what the job runs.
+
+Pre-commit also runs shellcheck, eslint, trailing-whitespace, and end-of-file checks. Dependabot updates GitHub Actions and Docker daily as well as NuGet. Dependency Review on a pull request is separate from the later Grype and Trivy jobs: those scan the tree after it is already on the branch. Scorecard runs on the default branch, on branch-protection events, and weekly. It is a posture check. It does not replace the scanners in the main pipeline. The branch-protection rules match the [stale approval]({{ '/threats/stale-approval-exploitation/' | relative_url }}) and [branch protection bypass]({{ '/threats/branch-protection-bypass/' | relative_url }}) write-ups.

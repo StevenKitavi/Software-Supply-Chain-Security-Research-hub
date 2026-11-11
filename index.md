@@ -19,7 +19,7 @@ permalink: /
   <div class="home-card" style="border-left-color:#ff2d78">
     <div class="home-card-label" style="color:#ff2d78">Threat Analysis</div>
     <h3><a href="threats/">SLSA Threats A–H</a></h3>
-    <p>Write-ups for each SLSA threat category with real-world analogues, attack scenarios, and detection signals — from source integrity to dependency confusion.</p>
+    <p>Write-ups for each SLSA threat category, plus the August 2025 risk register: scores, the control already in place, and the remediation named for each row.</p>
     <a href="threats/" class="card-link">Explore threats →</a>
   </div>
 
