@@ -17,6 +17,14 @@ Research versioning follows [Semantic Versioning](https://semver.org/): MAJOR.MI
 
 ---
 
+## [0.2.0] — 2026-11-11
+
+### Added
+- `/devsecops/` section introducing the controls on [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET): pipeline stages, source and repository controls, scanning, artifact integrity, and infrastructure hardening
+- Home page card and finding for that pipeline
+
+---
+
 ## [0.1.0] — 2026-05-06
 
 ### Added

@@ -7,9 +7,9 @@ permalink: /
 
 <div class="home-hero">
   <h1>Software Supply Chain <span class="gradient-text">Security</span> Research Hub</h1>
-  <p class="home-subtitle">Independent, verifiable research on the SLSA framework, supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, and dependency integrity.</p>
+  <p class="home-subtitle">Independent, verifiable research on the SLSA framework, supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, dependency integrity, and the DevSecOps pipeline around VulnerableWebGoat.NET.</p>
   <div class="home-meta">
-    <span>Last updated: <strong>May 2026</strong></span>
+    <span>Last updated: <strong>November 2026</strong></span>
     <a href="https://github.com/TerveysHealthTech/Software-Supply-Chain-Security-Research-hub" class="home-btn">GitHub ↗</a>
   </div>
 </div>
@@ -21,6 +21,13 @@ permalink: /
     <h3><a href="threats/">SLSA Threats A–H</a></h3>
     <p>Write-ups for each SLSA threat category with real-world analogues, attack scenarios, and detection signals — from source integrity to dependency confusion.</p>
     <a href="threats/" class="card-link">Explore threats →</a>
+  </div>
+
+  <div class="home-card" style="border-left-color:#fbbf24">
+    <div class="home-card-label" style="color:#fbbf24">DevSecOps</div>
+    <h3><a href="devsecops/">Controls on VulnerableWebGoat.NET</a></h3>
+    <p>The pipeline added around the WebGoat.NET learning app: Gitleaks, Dependency Review, Grype and Trivy, CodeQL, Syft SBOMs, keyless Cosign, SLSA provenance, and host hardening with Ansible and Docker CIS.</p>
+    <a href="devsecops/" class="card-link">Open DevSecOps →</a>
   </div>
 
   <div class="home-card" style="border-left-color:#38bdf8">
@@ -74,5 +81,10 @@ permalink: /
   <div class="home-finding">
     <div class="home-finding-dot" style="background:#fbbf24"></div>
     <p><strong>Dependency confusion (Threat E) remains under-controlled.</strong> Most teams pin versions but not registries. Scoped npm packages, explicit <code>--index-url</code> for pip, and the GitHub Dependency Review Action close the gap.</p>
+  </div>
+
+  <div class="home-finding">
+    <div class="home-finding-dot" style="background:#34d399"></div>
+    <p><strong>Deploy on WebGoat.NET waits on both the image and the host.</strong> The image must be scanned, signed with keyless Cosign, attested with SLSA provenance, and verified. In parallel the host runs OS hardening, a plain Docker install, then a CIS Docker pass. Either path failing stops the deploy job.</p>
   </div>
 </div>
