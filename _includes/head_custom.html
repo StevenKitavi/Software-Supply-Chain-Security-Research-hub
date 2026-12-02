@@ -5,3 +5,83 @@
 
 <!-- Favicon / meta -->
 <meta name="theme-color" content="#080c14">
+
+<!-- Render ```mermaid fences. Just the Docs otherwise leaves them as code. -->
+<script type="module">
+  const blocks = [...document.querySelectorAll(".language-mermaid")].filter(
+    (el) => !el.parentElement || !el.parentElement.closest(".language-mermaid")
+  );
+  if (!blocks.length) {
+    // No diagrams on this page.
+  } else {
+    const mermaid = (
+      await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs")
+    ).default;
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "loose",
+      look: "classic",
+      theme: "base",
+      fontFamily: "Inter, sans-serif",
+      themeVariables: {
+        darkMode: true,
+        background: "#0c0b14",
+        fontFamily: "Inter, sans-serif",
+        fontSize: "15px",
+        primaryColor: "#241833",
+        primaryTextColor: "#f4ecff",
+        primaryBorderColor: "#9b59b6",
+        secondaryColor: "#1e2a3a",
+        secondaryTextColor: "#e8eef8",
+        secondaryBorderColor: "#3498db",
+        tertiaryColor: "#16213e",
+        tertiaryTextColor: "#e0e0e0",
+        tertiaryBorderColor: "#0f3460",
+        lineColor: "#8b9bb4",
+        textColor: "#e8eef8",
+        mainBkg: "#241833",
+        nodeTextColor: "#f4ecff",
+        clusterBkg: "#120f1e",
+        clusterBorder: "#3a3358",
+        titleColor: "#dde3f0",
+        edgeLabelBackground: "#0c0b14",
+        nodeBorder: "#9b59b6"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "basis",
+        padding: 14,
+        nodeSpacing: 36,
+        rankSpacing: 48,
+        useMaxWidth: false,
+        wrappingWidth: 200
+      }
+    });
+
+    for (const block of blocks) {
+      const root =
+        block.closest("div.highlighter-rouge, figure.highlight") ||
+        (block.matches("pre") ? block : block.closest("pre")) ||
+        block;
+      const source = block.textContent.trim();
+      const frame = document.createElement("div");
+      frame.className = "mermaid-diagram";
+      const host = document.createElement("div");
+      host.className = "mermaid";
+      host.textContent = source;
+      frame.appendChild(host);
+      root.replaceWith(frame);
+
+      try {
+        const id = "mermaid-" + Math.random().toString(36).slice(2, 10);
+        const { svg } = await mermaid.render(id, source);
+        host.innerHTML = svg;
+      } catch (err) {
+        frame.classList.add("mermaid-diagram-failed");
+        host.textContent = source;
+        console.error("Mermaid diagram failed to render", err);
+      }
+    }
+  }
+</script>
