@@ -10,8 +10,7 @@ permalink: /devsecops/
 
 These pages introduce the defensive controls added around [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET). The application itself is an OWASP learning target. The controls live in GitHub Actions, Dependabot, pre-commit, and Ansible, and they are the subject of this section.
 
-The pipeline treats the app as an untrusted workload. A change is scanned before it is built, the image is scanned and attested before it is trusted, and the host is hardened before deploy is allowed to finish.
-
+The pipeline treats the app as an untrusted workload. A change is scanned before it is built, the image is scanned and attested before it is trusted, and the host is hardened before deploy is allowed to finish
 
 ## Where to start
 
