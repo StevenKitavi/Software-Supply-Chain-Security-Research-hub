@@ -26,7 +26,7 @@
   body.doc-page .main,
   body.doc-page .side-bar + .main {
     max-width: none !important;
-    width: auto !important;
+    width: calc(100vw - 15.25rem) !important;
     margin-left: 15.25rem !important;
     margin-right: 0 !important;
     background: #1e2029 !important;
@@ -145,37 +145,33 @@ body.doc-page .page-toc a:hover {
   color: #8eb0f2 !important;
 }
 
-/* Content fills the space beside the sidebar. The contents list sits on the right edge. */
+/* Article sits in the middle. The contents list is fixed on the right edge. */
 @media (min-width: 50rem) {
   body.doc-page .main-content-wrap {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 15rem !important;
-    column-gap: 2.75rem !important;
-    justify-content: stretch !important;
-    align-items: start !important;
+    display: block !important;
     max-width: none !important;
     width: auto !important;
     margin: 0 !important;
-    padding: 1.6rem 1.5rem 4rem 2.4rem !important;
+    padding: 2rem 16.5rem 4rem 2rem !important;
   }
 
   body.doc-page .main-content,
   body.doc-page #main-content,
   body.doc-page .main-content-wrap > #main-content {
-    grid-column: 1 !important;
-    max-width: none !important;
-    width: auto !important;
-    min-width: 0 !important;
+    max-width: 46rem !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
 
   body.doc-page .page-toc {
     display: block !important;
-    grid-column: 2 !important;
-    grid-row: 1 / span 4 !important;
-    position: sticky !important;
-    top: 4.25rem !important;
-    width: auto !important;
-    max-height: calc(100vh - 5rem);
+    position: fixed !important;
+    top: 4.5rem !important;
+    right: 1.1rem !important;
+    width: 14rem !important;
+    max-height: calc(100vh - 5.5rem);
     margin: 0 !important;
+    overflow: auto;
   }
 }
