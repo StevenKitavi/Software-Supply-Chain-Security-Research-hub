@@ -1,4 +1,6 @@
 ---
+docs_section: "threat-modelling"
+nav_exclude: true
 layout: default
 title: Threat Modelling
 nav_order: 13

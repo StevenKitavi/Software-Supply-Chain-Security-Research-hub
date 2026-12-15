@@ -17,7 +17,11 @@
     </li>
   </ul>
 
-  {% include_cached components/site_nav.html %}
+  {% if page.docs_section %}
+    {% include section_sidebar.html section=page.docs_section %}
+  {% else %}
+    {% include_cached components/site_nav.html %}
+  {% endif %}
 
   {% capture nav_footer_custom %}
     {%- include nav_footer_custom.html -%}

@@ -1,4 +1,6 @@
 ---
+docs_section: "kubernetes"
+nav_exclude: true
 layout: "default"
 title: "Kubernetes Security"
 nav_order: 9

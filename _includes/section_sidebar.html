@@ -1,0 +1,42 @@
+{%- comment -%}
+  Sidebar for one documentation section. Supply-chain pages keep the theme nav.
+{%- endcomment -%}
+{%- assign section_pages = site.pages | where: "docs_section", include.section -%}
+{%- assign section_roots = section_pages | where_exp: "item", "item.parent == nil" | sort: "nav_order" -%}
+<ul class="nav-list">
+  {%- for item in section_roots -%}
+    <li class="nav-list-item">
+      <a href="{{ item.url | relative_url }}" class="nav-list-link{% if page.url == item.url %} active{% endif %}">{{ item.title }}</a>
+      {%- assign children = section_pages | where: "parent", item.title | sort: "nav_order" -%}
+      {%- if children.size > 0 -%}
+        <ul class="nav-list">
+          {%- for child in children -%}
+            <li class="nav-list-item">
+              <a href="{{ child.url | relative_url }}" class="nav-list-link{% if page.url == child.url %} active{% endif %}">{{ child.title }}</a>
+              {%- assign grandchildren = section_pages | where: "parent", child.title | sort: "nav_order" -%}
+              {%- if grandchildren.size > 0 -%}
+                <ul class="nav-list">
+                  {%- for grandchild in grandchildren -%}
+                    <li class="nav-list-item">
+                      <a href="{{ grandchild.url | relative_url }}" class="nav-list-link{% if page.url == grandchild.url %} active{% endif %}">{{ grandchild.title }}</a>
+                      {%- assign great = section_pages | where: "parent", grandchild.title | sort: "nav_order" -%}
+                      {%- if great.size > 0 -%}
+                        <ul class="nav-list">
+                          {%- for leaf in great -%}
+                            <li class="nav-list-item">
+                              <a href="{{ leaf.url | relative_url }}" class="nav-list-link{% if page.url == leaf.url %} active{% endif %}">{{ leaf.title }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ul>

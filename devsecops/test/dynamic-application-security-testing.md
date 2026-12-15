@@ -1,4 +1,6 @@
 ---
+docs_section: "devsecops"
+nav_exclude: true
 layout: "default"
 title: "Dynamic Application Security Testing (DAST)"
 parent: "Test"

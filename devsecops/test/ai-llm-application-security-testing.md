@@ -1,4 +1,6 @@
 ---
+docs_section: "devsecops"
+nav_exclude: true
 layout: "default"
 title: "AI/LLM Application Security Testing and Red Teaming"
 parent: "Test"

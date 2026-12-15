@@ -1,4 +1,6 @@
 ---
+docs_section: "devsecops"
+nav_exclude: true
 layout: "default"
 title: "Secrets in Kubernetes and GitOps"
 parent: "Deploy"

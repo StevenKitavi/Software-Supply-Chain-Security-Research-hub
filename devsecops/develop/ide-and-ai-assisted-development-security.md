@@ -1,4 +1,6 @@
 ---
+docs_section: "devsecops"
+nav_exclude: true
 layout: "default"
 title: "IDE and AI-Assisted Development Security"
 parent: "Develop"

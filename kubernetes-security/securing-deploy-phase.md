@@ -1,4 +1,6 @@
 ---
+docs_section: "kubernetes"
+nav_exclude: true
 layout: "default"
 title: "Securing Deploy Phase"
 parent: "Kubernetes Security"
