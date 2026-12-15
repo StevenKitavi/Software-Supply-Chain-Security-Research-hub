@@ -1,12 +1,12 @@
-- title: Software Supply Chain with SLSA
+- title: Software Supply Chain with SLSA |
   url: /supply-chain/
-- title: Kubernetes Security
+- title: Kubernetes Security |
   url: /kubernetes-security/
-- title: Container Security
+- title: Container Security |
   url: /container-security/
-- title: SCA
+- title: SCA |
   url: /sca/
-- title: SAST
+- title: SAST |
   url: /sast/
 - title: Threat Modelling
   url: /threat-modelling/
