@@ -9,6 +9,9 @@ permalink: pretty
 # Theme
 theme: just-the-docs
 
+# Tab icon. just-the-docs links /favicon.ico when that file is in the site root.
+favicon_ico: "/favicon.ico"
+
 # Colour scheme — dark base; visual overrides come from _sass/custom/custom.scss
 color_scheme: dark
 
