@@ -117,13 +117,13 @@
 .incident-label {
   display: inline-block;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ultra-pink);
-  background: rgba(252, 128, 255, 0.1);
+  background: rgba(252, 128, 255, 0.16);
   border: 1px solid var(--ultra-pink);
-  padding: 0.5rem 1.5rem;
+  padding: 0.55rem 1.35rem;
   margin-bottom: 2rem;
 }
 
