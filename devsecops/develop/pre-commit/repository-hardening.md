@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Repository Hardening
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/pre-commit/repository-hardening/
-section_kicker: DevSecOps · Develop
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Repository Hardening. Coming soon.
+layout: "default"
+title: "Repository Hardening"
+parent: "Pre-commit"
+nav_order: 3
+permalink: "/devsecops/develop/pre-commit/repository-hardening/"
 ---
+# Repository Hardening
 
 Coming soon.

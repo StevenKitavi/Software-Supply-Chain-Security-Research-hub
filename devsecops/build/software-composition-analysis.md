@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Software Composition Analysis
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/build/software-composition-analysis/
-section_kicker: DevSecOps · Build
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Software Composition Analysis. Coming soon.
+layout: "default"
+title: "Software Composition Analysis"
+parent: "Build"
+nav_order: 4
+permalink: "/devsecops/build/software-composition-analysis/"
 ---
+# Software Composition Analysis
 
 Coming soon.

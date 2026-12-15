@@ -1,13 +1,11 @@
 ---
-layout: section
-title: DevSecOps
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: DevSecOps, from design through deploy. Coming soon.
+layout: "default"
+title: "DevSecOps"
+nav_order: 8
+has_children: true
+permalink: "/devsecops/"
 ---
+# DevSecOps
 
 Coming soon. Six phases. Each page below is a placeholder.
 

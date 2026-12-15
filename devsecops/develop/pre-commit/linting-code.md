@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Linting Code
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/pre-commit/linting-code/
-section_kicker: DevSecOps · Develop
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Linting Code. Coming soon.
+layout: "default"
+title: "Linting Code"
+parent: "Pre-commit"
+nav_order: 1
+permalink: "/devsecops/develop/pre-commit/linting-code/"
 ---
+# Linting Code
 
 Coming soon.

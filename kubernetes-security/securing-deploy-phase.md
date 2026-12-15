@@ -1,12 +1,10 @@
 ---
-layout: section
-title: Kubernetes Security — Securing Deploy Phase
-nav_exclude: true
-search_exclude: true
-permalink: /kubernetes-security/securing-deploy-phase/
-section_kicker: Kubernetes Security
-section_nav: kubernetes_nav
-description: Securing the Kubernetes deploy phase.
+layout: "default"
+title: "Securing Deploy Phase"
+parent: "Kubernetes Security"
+nav_order: 4
+permalink: "/kubernetes-security/securing-deploy-phase/"
 ---
+# Securing Deploy Phase
 
 Content for this page comes next.

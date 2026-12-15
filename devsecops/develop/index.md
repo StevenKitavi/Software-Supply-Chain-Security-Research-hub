@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Develop
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/
-section_kicker: DevSecOps
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Develop. Coming soon.
+layout: "default"
+title: "Develop"
+parent: "DevSecOps"
+nav_order: 2
+has_children: true
+permalink: "/devsecops/develop/"
 ---
+# Develop
 
 Coming soon.
 

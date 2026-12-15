@@ -1,9 +1,10 @@
 ---
-layout: portal
+layout: default
 title: Container Security
-nav_exclude: true
-search_exclude: true
+nav_order: 10
 permalink: /container-security/
-portal_soon: true
-portal_subtitle: Coming soon.
 ---
+
+# Container Security
+
+Coming soon.

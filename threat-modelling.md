@@ -1,9 +1,10 @@
 ---
-layout: portal
+layout: default
 title: Threat Modelling
-nav_exclude: true
-search_exclude: true
+nav_order: 13
 permalink: /threat-modelling/
-portal_soon: true
-portal_subtitle: Coming soon.
 ---
+
+# Threat Modelling
+
+Coming soon.

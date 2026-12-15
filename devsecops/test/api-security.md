@@ -1,13 +1,10 @@
 ---
-layout: section
-title: API Security
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/test/api-security/
-section_kicker: DevSecOps · Test
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: API Security. Coming soon.
+layout: "default"
+title: "API Security"
+parent: "Test"
+nav_order: 2
+permalink: "/devsecops/test/api-security/"
 ---
+# API Security
 
 Coming soon.

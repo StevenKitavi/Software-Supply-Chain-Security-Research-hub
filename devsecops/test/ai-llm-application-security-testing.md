@@ -1,13 +1,10 @@
 ---
-layout: section
-title: AI/LLM Application Security Testing and Red Teaming
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/test/ai-llm-application-security-testing/
-section_kicker: DevSecOps · Test
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: AI/LLM Application Security Testing and Red Teaming. Coming soon.
+layout: "default"
+title: "AI/LLM Application Security Testing and Red Teaming"
+parent: "Test"
+nav_order: 1
+permalink: "/devsecops/test/ai-llm-application-security-testing/"
 ---
+# AI/LLM Application Security Testing and Red Teaming
 
 Coming soon.

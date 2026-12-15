@@ -1,9 +1,10 @@
 ---
-layout: portal
+layout: default
 title: SAST
-nav_exclude: true
-search_exclude: true
+nav_order: 12
 permalink: /sast/
-portal_soon: true
-portal_subtitle: Coming soon.
 ---
+
+# SAST
+
+Coming soon.

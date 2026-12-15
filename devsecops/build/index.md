@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Build
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/build/
-section_kicker: DevSecOps
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Build. Coming soon.
+layout: "default"
+title: "Build"
+parent: "DevSecOps"
+nav_order: 3
+has_children: true
+permalink: "/devsecops/build/"
 ---
+# Build
 
 Coming soon.
 

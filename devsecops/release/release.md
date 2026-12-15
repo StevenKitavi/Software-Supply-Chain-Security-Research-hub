@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Release
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/release/release/
-section_kicker: DevSecOps · Release
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Release. Coming soon.
+layout: "default"
+title: "Release"
+parent: "Release"
+nav_order: 1
+permalink: "/devsecops/release/release/"
 ---
+# Release
 
 Coming soon.

@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Secrets Management
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/pre-commit/secrets-management/
-section_kicker: DevSecOps · Develop
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Secrets Management. Coming soon.
+layout: "default"
+title: "Secrets Management"
+parent: "Pre-commit"
+nav_order: 4
+permalink: "/devsecops/develop/pre-commit/secrets-management/"
 ---
+# Secrets Management
 
 Coming soon.

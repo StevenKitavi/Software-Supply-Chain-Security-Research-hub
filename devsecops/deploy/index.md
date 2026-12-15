@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Deploy
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/deploy/
-section_kicker: DevSecOps
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Deploy. Coming soon.
+layout: "default"
+title: "Deploy"
+parent: "DevSecOps"
+nav_order: 6
+has_children: true
+permalink: "/devsecops/deploy/"
 ---
+# Deploy
 
 Coming soon.
 

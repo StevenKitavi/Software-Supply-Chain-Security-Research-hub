@@ -1,9 +1,10 @@
 ---
-layout: portal
+layout: default
 title: SCA
-nav_exclude: true
-search_exclude: true
+nav_order: 11
 permalink: /sca/
-portal_soon: true
-portal_subtitle: Coming soon.
 ---
+
+# SCA
+
+Coming soon.

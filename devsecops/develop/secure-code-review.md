@@ -1,13 +1,10 @@
 ---
-layout: section
-title: Secure Code Review
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/secure-code-review/
-section_kicker: DevSecOps · Develop
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Secure Code Review. Coming soon.
+layout: "default"
+title: "Secure Code Review"
+parent: "Develop"
+nav_order: 4
+permalink: "/devsecops/develop/secure-code-review/"
 ---
+# Secure Code Review
 
 Coming soon.

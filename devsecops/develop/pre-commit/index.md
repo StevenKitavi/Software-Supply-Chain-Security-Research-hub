@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Pre-commit
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/develop/pre-commit/
-section_kicker: DevSecOps · Develop
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Pre-commit. Coming soon.
+layout: "default"
+title: "Pre-commit"
+parent: "Develop"
+nav_order: 5
+has_children: true
+permalink: "/devsecops/develop/pre-commit/"
 ---
+# Pre-commit
 
 Coming soon.
 

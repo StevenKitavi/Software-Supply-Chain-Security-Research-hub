@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Design
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/design/
-section_kicker: DevSecOps
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Design. Coming soon.
+layout: "default"
+title: "Design"
+parent: "DevSecOps"
+nav_order: 1
+has_children: true
+permalink: "/devsecops/design/"
 ---
+# Design
 
 Coming soon.
 

@@ -1,12 +1,10 @@
 ---
-layout: section
-title: Securing Kubernetes Hosts
-nav_exclude: true
-search_exclude: true
-permalink: /kubernetes-security/securing-hosts/
-section_kicker: Kubernetes Security
-section_nav: kubernetes_nav
-description: Securing Kubernetes hosts.
+layout: "default"
+title: "Securing Kubernetes Hosts"
+parent: "Kubernetes Security"
+nav_order: 1
+permalink: "/kubernetes-security/securing-hosts/"
 ---
+# Securing Kubernetes Hosts
 
 Content for this page comes next.

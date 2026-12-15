@@ -1,12 +1,11 @@
 ---
-layout: section
-title: Kubernetes Security
-nav_exclude: true
-search_exclude: true
-permalink: /kubernetes-security/
-section_nav: kubernetes_nav
-description: Kubernetes security notes, separate from the supply chain research.
+layout: "default"
+title: "Kubernetes Security"
+nav_order: 9
+has_children: true
+permalink: "/kubernetes-security/"
 ---
+# Kubernetes Security
 
 Three categories. Hosts and components are each their own page. The third category is the lifecycle, split into build, deploy, and runtime.
 

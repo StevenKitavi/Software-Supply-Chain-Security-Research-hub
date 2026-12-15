@@ -1,14 +1,12 @@
 ---
-layout: section
-title: Test
-nav_exclude: true
-search_exclude: true
-permalink: /devsecops/test/
-section_kicker: DevSecOps
-section_nav: devsecops_nav
-section_root: /devsecops/
-description: Test. Coming soon.
+layout: "default"
+title: "Test"
+parent: "DevSecOps"
+nav_order: 4
+has_children: true
+permalink: "/devsecops/test/"
 ---
+# Test
 
 Coming soon.
 
