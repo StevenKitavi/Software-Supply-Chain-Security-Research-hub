@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} // Chronic Neurotic</title>
+  <meta name="description" content="{{ page.description | default: page.title }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/portal.css' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <meta name="theme-color" content="#1a1923">
+</head>
+<body class="incident-page">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="incident-header">
+    <div class="header-content">
+      <a href="{{ '/' | relative_url }}" class="home-link">
+        <span class="prompt">~</span>/<span class="path">stephenkitavi.me</span>&nbsp;$<span class="cursor"></span>
+      </a>
+      <div class="header-meta">
+        <div class="date">2026-12-15</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="incident-container section-page">
+    <header class="section-hero">
+      {% if page.section_kicker %}
+        <p class="section-kicker">{{ page.section_kicker }}</p>
+      {% endif %}
+      <h1>{{ page.title }}</h1>
+    </header>
+
+    {% if page.section_nav %}
+      <nav class="section-nav" aria-label="{{ page.section_kicker | default: page.title }}">
+        {% for item in site.data[page.section_nav] %}
+          <a class="{% if page.url == item.url %}active{% endif %}"
+             href="{{ item.url | relative_url }}"
+             {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    <article class="section-prose">
+      {{ content }}
+    </article>
+
+    {% include portal_nav.html %}
+  </main>
+</body>
+</html>

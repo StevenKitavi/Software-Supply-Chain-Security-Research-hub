@@ -1,11 +1,12 @@
 ---
-layout: default
+layout: section
 title: Securing Kubernetes Components
-parent: Kubernetes Security
-nav_order: 2
+nav_exclude: true
+search_exclude: true
 permalink: /kubernetes-security/securing-components/
+section_kicker: Kubernetes Security
+section_nav: kubernetes_nav
+description: Securing Kubernetes components.
 ---
-
-# Securing Kubernetes Components
 
 Content for this page comes next.

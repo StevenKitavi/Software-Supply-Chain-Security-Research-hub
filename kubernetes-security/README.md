@@ -1,31 +1,25 @@
 ---
-layout: default
+layout: section
 title: Kubernetes Security
-nav_order: 8
-has_children: true
+nav_exclude: true
+search_exclude: true
 permalink: /kubernetes-security/
+section_nav: kubernetes_nav
+description: Kubernetes security notes, separate from the supply chain research.
 ---
-
-# Kubernetes Security
 
 Three categories. Hosts and components are each their own page. The third category is the lifecycle, split into build, deploy, and runtime.
 
-## Securing Kubernetes Hosts
+## Hosts
 
-| Page | Category |
-|------|----------|
-| [Securing Kubernetes Hosts](securing-hosts/) | Hosts |
+- [Securing Kubernetes Hosts](securing-hosts/)
 
-## Securing Kubernetes Components
+## Components
 
-| Page | Category |
-|------|----------|
-| [Securing Kubernetes Components](securing-components/) | Components |
+- [Securing Kubernetes Components](securing-components/)
 
-## Kubernetes Security
+## Lifecycle
 
-| Page | Category |
-|------|----------|
-| [Securing Build Phase](securing-build-phase/) | Build |
-| [Securing Deploy Phase](securing-deploy-phase/) | Deploy |
-| [Securing Runtime Phase](securing-runtime-phase/) | Runtime |
+- [Securing Build Phase](securing-build-phase/)
+- [Securing Deploy Phase](securing-deploy-phase/)
+- [Securing Runtime Phase](securing-runtime-phase/)

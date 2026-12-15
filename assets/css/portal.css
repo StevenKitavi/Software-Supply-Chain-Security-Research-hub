@@ -235,6 +235,137 @@
   background: var(--wiz-blue);
 }
 
+.section-page {
+  max-width: 860px;
+}
+
+.section-hero {
+  margin-bottom: 1.5rem;
+}
+
+.section-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ultra-pink);
+  margin: 0 0 0.6rem;
+}
+
+.section-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.section-nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0 0 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-nav a {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.section-nav a:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-link);
+}
+
+.section-nav a.active {
+  color: var(--text-primary);
+  border-color: var(--wiz-blue);
+  background: rgba(2, 84, 236, 0.18);
+}
+
+.section-prose {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 3rem;
+}
+
+.section-prose h2,
+.section-prose h3 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+
+.section-prose h2 { font-size: 1.45rem; }
+.section-prose h3 { font-size: 1.15rem; }
+
+.section-prose p,
+.section-prose ul,
+.section-prose ol {
+  margin: 0 0 1rem;
+}
+
+.section-prose a {
+  color: var(--accent-link);
+  text-decoration: none;
+}
+
+.section-prose a:hover { text-decoration: underline; }
+
+.section-prose ul,
+.section-prose ol {
+  padding-left: 1.25rem;
+}
+
+.section-prose code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9em;
+  background: var(--bg-card);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+.section-prose pre {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.section-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.section-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.5rem;
+}
+
+.section-prose th,
+.section-prose td {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-prose th {
+  color: var(--accent-link);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
 @media (max-width: 768px) {
   .incident-header { padding: 1.5rem; }
   .incident-container { padding: 6.5rem 1rem 4rem; }
