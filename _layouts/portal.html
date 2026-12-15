@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.portal_before %}Chronic Neurotic // {{ page.portal_before }} {{ page.portal_highlight }} {{ page.portal_after }}{% else %}{{ page.title }} // Chronic Neurotic{% endif %}</title>
+  <meta name="description" content="{{ page.portal_subtitle | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/portal.css' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+  <meta name="theme-color" content="#1a1923">
+</head>
+<body class="incident-page">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="incident-header">
+    <div class="header-content">
+      <a href="{{ '/' | relative_url }}" class="home-link">
+        <span class="prompt">~</span>/<span class="path">stephenkitavi.me</span>&nbsp;$<span class="cursor"></span>
+      </a>
+      <div class="header-meta">
+        <div class="date">2026-12-15</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="incident-container">
+    <section class="incident-hero">
+      <div class="incident-label">Chronic Neurotic</div>
+      <h1>
+        {% if page.portal_before %}
+          {{ page.portal_before }} <span class="highlight">{{ page.portal_highlight }}</span><br>{{ page.portal_after }}
+        {% else %}
+          {{ page.title }}
+        {% endif %}
+      </h1>
+      <p class="hero-subtitle">{{ page.portal_subtitle }}</p>
+      {% unless page.portal_soon %}
+      <div class="hero-meta">
+        <span class="hero-updated">Last updated: <time datetime="2026-12-15">2026-12-15</time></span>
+        <a href="https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub" class="reach-me-btn" target="_blank" rel="noopener">Reach me (tip? feedback?)</a>
+        <a href="https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub" class="rss-btn" title="GitHub" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="6.18" cy="17.82" r="2.18"/>
+            <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/>
+          </svg>
+        </a>
+      </div>
+      {% endunless %}
+    </section>
+
+    {% include portal_nav.html %}
+  </main>
+</body>
+</html>

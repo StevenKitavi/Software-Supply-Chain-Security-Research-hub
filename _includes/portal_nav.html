@@ -1,0 +1,9 @@
+<nav class="tabs-header" aria-label="Sections">
+  <div class="tabs">
+    {% for item in site.data.portal_nav %}
+      <a class="tab{% if page.url == item.url %} active{% endif %}"
+         href="{{ item.url | relative_url }}"
+         {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </div>
+</nav>
