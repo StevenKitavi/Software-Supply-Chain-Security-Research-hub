@@ -76,6 +76,41 @@ curl -X PUT \
 
 ---
 
+## Branch Protection as code
+
+The same rules can live in a file and apply to every `release-*` branch. Change the status-check name to the check your workflow actually reports.
+
+```yaml
+# Branch protection as code
+patterns:
+  - release-*
+
+# Tier 1
+allowsDeletions: false
+allowsForcePushes: false
+
+# Tier 2 + Tier 4 + Tier 5
+requiresApprovingReviews: true
+requiredApprovingReviewCount: 2          # Tier 4 (covers Tier 2's "at least 1")
+requiresCodeOwnerReviews: true           # Tier 4
+dismissesStaleReviews: true              # Tier 5
+isAdminEnforced: true                    # Tier 5 - administrators cannot bypass
+
+# Tier 2 + Tier 3
+requiresStatusChecks: true
+requiresStrictStatusChecks: true         # "Require branch to be up to date"
+requiredStatusCheckContexts:
+  - ci / build                           # change to your actual status check name(s)
+
+# Optional but recommended
+requiresLinearHistory: true
+requiresCommitSignatures: false          # set to true if you want signed commits
+restrictsPushes: false
+restrictsReviewDismissals: false
+```
+
+---
+
 ## CODEOWNERS Configuration
 
 Create `.github/CODEOWNERS` to enforce domain-specific reviewers:

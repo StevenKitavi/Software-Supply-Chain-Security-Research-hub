@@ -89,3 +89,90 @@
     }
   }
 </script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var content = document.querySelector("#main-content");
+    var wrap = document.querySelector(".main-content-wrap");
+    if (!content || !wrap || wrap.querySelector(".page-toc")) return;
+
+    var headings = Array.prototype.filter.call(
+      content.querySelectorAll("h2[id], h3[id]"),
+      function (heading) { return heading.textContent.trim().length; }
+    );
+
+    if (headings.length >= 2) {
+      var aside = document.createElement("aside");
+      aside.className = "page-toc";
+      var title = document.createElement("p");
+      title.className = "page-toc-title";
+      title.textContent = "Table of contents";
+      var nav = document.createElement("nav");
+      nav.setAttribute("aria-label", "Table of contents");
+      var list = document.createElement("ul");
+
+      headings.forEach(function (heading) {
+        var item = document.createElement("li");
+        item.className = heading.tagName === "H3" ? "page-toc-h3" : "page-toc-h2";
+        var link = document.createElement("a");
+        link.href = "#" + heading.id;
+        link.textContent = heading.textContent.replace(/\s+/g, " ").trim();
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      nav.appendChild(list);
+      aside.appendChild(title);
+      aside.appendChild(nav);
+      wrap.appendChild(aside);
+
+      var links = list.querySelectorAll("a");
+      var byId = {};
+      Array.prototype.forEach.call(links, function (link) {
+        byId[link.getAttribute("href").slice(1)] = link;
+      });
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+          if (!visible.length) return;
+          visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+          Array.prototype.forEach.call(links, function (link) { link.classList.remove("active"); });
+          var current = byId[visible[0].target.id];
+          if (current) {
+            current.classList.add("active");
+            current.setAttribute("aria-current", "true");
+          }
+        }, { rootMargin: "-88px 0px -65% 0px", threshold: 0 });
+        headings.forEach(function (heading) { observer.observe(heading); });
+      }
+    }
+
+    var copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>';
+    document.querySelectorAll("div.highlighter-rouge, figure.highlight").forEach(function (block) {
+      if (block.querySelector(".code-copy")) return;
+      var pre = block.querySelector("pre");
+      if (!pre) return;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "code-copy";
+      button.setAttribute("aria-label", "Copy code");
+      button.innerHTML = copyIcon;
+      button.addEventListener("click", function () {
+        var text = pre.innerText;
+        var done = function () {
+          button.classList.add("copied");
+          button.setAttribute("aria-label", "Copied");
+          window.setTimeout(function () {
+            button.classList.remove("copied");
+            button.setAttribute("aria-label", "Copy code");
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {});
+        }
+      });
+      block.appendChild(button);
+    });
+  });
+</script>

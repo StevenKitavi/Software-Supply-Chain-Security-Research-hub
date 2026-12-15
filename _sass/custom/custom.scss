@@ -19,6 +19,8 @@
   right: 0 !important;
   padding-left: 2rem !important;
   padding-right: 2rem !important;
+  background: #1a1830 !important;
+  border-bottom: 1px solid #2a2744 !important;
 }
 .search { flex: 1 1 0 !important; max-width: 560px !important; }
 .nav-list .nav-list-link { padding: 0.42rem 0.85rem !important; }
@@ -116,15 +118,14 @@ body {
 p { margin-bottom: 1.3rem; max-width: 80ch; }
 
 h1 {
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   margin-bottom: 1.2rem;
-  background: linear-gradient(135deg, #ff2d78 0%, #c026d3 40%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #f3f4f8;
+  background: none;
+  -webkit-text-fill-color: #f3f4f8;
 }
 h2 {
   font-size: 1.5rem;
@@ -169,10 +170,14 @@ code, pre, kbd, tt {
   text-decoration: none;
 }
 .nav-list .nav-list-link.active {
-  color: #ff2d78 !important;
-  background: rgba(255, 45, 120, 0.09);
-  border-left: 2px solid #ff2d78;
+  color: #f4f4fb !important;
+  background: #2c2948;
+  border-left: none;
+  border-radius: 6px;
   font-weight: 600;
+}
+.nav-list .nav-list-item .nav-list-link.active {
+  box-shadow: inset 0 0 0 1px rgba(124, 108, 240, 0.28);
 }
 .nav-list-item > .nav-list-link {
   font-weight: 500;
@@ -351,7 +356,111 @@ ol li::marker { color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-s
   .main::before { left: 0; }
 }
 @media (min-width: 1600px) {
-  .main-content-wrap { padding-left: 5rem !important; padding-right: 5rem !important; }
+  .main-content-wrap { padding-left: 2rem !important; padding-right: 1.25rem !important; }
+}
+
+// Right-hand table of contents, in the style of the OWASP docs rail.
+.page-toc {
+  display: none;
+}
+.page-toc-title {
+  margin: 0 0 0.75rem;
+  color: #f3f4f8;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.page-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page-toc li { margin: 0; }
+.page-toc li::marker { content: none; }
+.page-toc a {
+  display: block;
+  color: #9aa0b5;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  padding: 0.32rem 0.65rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.page-toc a:hover {
+  color: #f4f4fb;
+  background: transparent;
+  text-decoration: none;
+}
+.page-toc a.active {
+  color: #f4f4fb;
+  background: #2c2948;
+}
+.page-toc-h3 a {
+  padding-left: 1.15rem;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 1100px) {
+  .main-content-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    column-gap: 2.25rem;
+    align-items: start;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem !important;
+    padding-right: 1.25rem !important;
+  }
+  .main-content-wrap > .breadcrumb-nav,
+  .main-content-wrap > #main-content {
+    grid-column: 1;
+  }
+  .page-toc {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: 4.75rem;
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+    padding-top: 0.4rem;
+  }
+}
+
+div.highlighter-rouge,
+figure.highlight {
+  position: relative;
+}
+.code-copy {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #2a2744;
+  border-radius: 6px;
+  background: #16141f;
+  color: #c8c6d6;
+  cursor: pointer;
+}
+.code-copy:hover,
+.code-copy.copied {
+  color: #f4f4fb;
+  border-color: #7c6cf0;
+  background: #2c2948;
+}
+.code-copy svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
 }
 
 // =============================================================================
