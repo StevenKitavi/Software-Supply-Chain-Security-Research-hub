@@ -22,7 +22,7 @@ Jobs that share a machine, a workspace, or a cache can read each other's files a
 
 ## What to verify
 
-On a hosted runner, the job's workspace is destroyed with the VM. On a self-hosted agent, the workspace, tool cache, and credentials can survive the job. Isolation there means a clean workspace, no shared checkout of unrelated repositories, and credentials that are not left on disk. SLSA Level 3 asks for a stronger form of this: the build steps cannot influence the provenance the platform records. See [build system tampering](build-system-tampering/).
+On a hosted runner, the job's workspace is destroyed with the VM. On a self-hosted agent, the workspace, tool cache, and credentials can survive the job. Isolation there means a clean workspace, no shared checkout of unrelated repositories, and credentials that are not left on disk. SLSA Level 3 asks for a stronger form of this: the build steps cannot influence the provenance the platform records. See [build system tampering](../build-system-tampering/).
 
 ## Detection
 

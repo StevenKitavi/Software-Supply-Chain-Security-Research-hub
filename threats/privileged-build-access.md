@@ -24,7 +24,7 @@ The identity the build uses can write to the repository, publish a release, or a
 
 A job that only tests needs `contents: read`. A job that pushes an image needs package write, not repository administration. A job that signs needs an OIDC token, not a long-lived personal access token that can edit branch protection. Permissions set on the workflow are the audit trail. A default `permissions: write-all`, or a personal access token stored as a secret and used for everything, is the gap this row describes.
 
-The WebGoat reusable workflows set permissions per job. The verify job can read packages and attestations. It cannot push. See [artifact integrity](../devsecops/artifacts/).
+The WebGoat reusable workflows set permissions per job. The verify job can read packages and attestations. It cannot push. See [artifact integrity](../../devsecops/artifacts/).
 
 ## Detection
 

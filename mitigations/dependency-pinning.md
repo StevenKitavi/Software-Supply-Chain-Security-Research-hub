@@ -10,7 +10,7 @@ permalink: /mitigations/dependency-pinning/
 
 **Version:** 0.1.0  
 **Date Added:** 2026-05-06  
-**Mitigates:** [Dependency Confusion](../threats/dependency-confusion/), typosquatting, transitive dependency attacks  
+**Mitigates:** [Dependency Confusion](../../threats/dependency-confusion/), typosquatting, transitive dependency attacks  
 **SLSA Level Supported:** 2 (Dependency integrity)
 
 ---

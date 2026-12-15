@@ -13,7 +13,7 @@ permalink: /threats/build-system-tampering/
 **SLSA Threat Category:** D — Use a compromised build platform  
 **Minimum SLSA Level to Mitigate:** Level 3 (hardened, isolated build platform)  
 **Severity:** Critical  
-**Mitigation:** See [SLSA Level 3 controls](../assessments/slsa-levels-analysis.md#level-3)
+**Mitigation:** See [SLSA Level 3 controls](../../assessments/slsa-levels-analysis/#level-3-hardened-isolated-build-platform)
 
 ## Risk register
 
@@ -21,12 +21,12 @@ The August 2025 register breaks this threat into narrower rows, each with its ow
 
 | Register row | Inherent | Page |
 |--------------|----------|------|
-| Build tool compromise | 8 | [build-tool-compromise](build-tool-compromise/) |
-| Build environment isolation | 6 | [build-isolation](build-isolation/) |
-| Credential exposure during the build | 20 | [build-credential-exposure](build-credential-exposure/) |
-| Build log credential leakage | 12 | [build-credential-exposure](build-credential-exposure/) |
-| Privileged build escalation | 15 | [privileged-build-access](privileged-build-access/) |
-| Tampering in the gap before signing | 15 | [artifact-tampering-window](artifact-tampering-window/) |
+| Build tool compromise | 8 | [build-tool-compromise](../build-tool-compromise/) |
+| Build environment isolation | 6 | [build-isolation](../build-isolation/) |
+| Credential exposure during the build | 20 | [build-credential-exposure](../build-credential-exposure/) |
+| Build log credential leakage | 12 | [build-credential-exposure](../build-credential-exposure/) |
+| Privileged build escalation | 15 | [privileged-build-access](../privileged-build-access/) |
+| Tampering in the gap before signing | 15 | [artifact-tampering-window](../artifact-tampering-window/) |
 
 ---
 
@@ -124,7 +124,7 @@ From [SLSA v1.2 Build Requirements — Isolated](https://slsa.dev/spec/v1.2/buil
 4. **All provenance fields are set by the control plane**, not by user-defined steps
 
 GitLab's experimental SLSA Level 3 implementation uses a separate attestation service running
-outside the user's job container. See [gitlab-slsa-compliance](../assessments/gitlab-slsa-compliance/).
+outside the user's job container. See [gitlab-slsa-compliance](../../assessments/gitlab-slsa-compliance/).
 
 ---
 

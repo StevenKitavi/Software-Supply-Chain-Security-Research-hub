@@ -22,7 +22,7 @@ A compiler, SDK, or base image that is not the one the build thinks it is can ch
 
 ## Relation to build-system tampering
 
-[Build system tampering](build-system-tampering/) is the broader case: the runner itself is modified. This row is narrower. The runner may be honest and the tool it downloaded may still be the wrong bytes. Checksums or digest-pinned images make that substitution visible. They do not replace SLSA Level 3 isolation.
+[Build system tampering](../build-system-tampering/) is the broader case: the runner itself is modified. This row is narrower. The runner may be honest and the tool it downloaded may still be the wrong bytes. Checksums or digest-pinned images make that substitution visible. They do not replace SLSA Level 3 isolation.
 
 ## Detection
 

@@ -22,9 +22,9 @@ Third-party packages with known vulnerabilities become part of the product. The 
 
 ## How this differs from dependency confusion
 
-[Dependency confusion](dependency-confusion/) is resolving the right name to the wrong registry. This row is resolving a real package that already has a known defect. Pinning decides which version is allowed. Scanning decides whether that version is still acceptable. An SBOM is the list a consumer can re-check later.
+[Dependency confusion](../dependency-confusion/) is resolving the right name to the wrong registry. This row is resolving a real package that already has a known defect. Pinning decides which version is allowed. Scanning decides whether that version is still acceptable. An SBOM is the list a consumer can re-check later.
 
-The WebGoat pipeline runs Dependency Review on pull requests, Grype and Trivy on the tree, Trivy again on the image, and Syft for the SBOM. See [scanning](../devsecops/scanning/) and [artifact integrity](../devsecops/artifacts/).
+The WebGoat pipeline runs Dependency Review on pull requests, Grype and Trivy on the tree, Trivy again on the image, and Syft for the SBOM. See [scanning](../../devsecops/scanning/) and [artifact integrity](../../devsecops/artifacts/).
 
 ## Detection
 

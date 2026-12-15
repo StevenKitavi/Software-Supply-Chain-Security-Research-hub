@@ -24,4 +24,4 @@ A trusted developer can change the system on purpose. The register scores impact
 
 Two-party review raises the number of people who must cooperate or be fooled. It does not detect a change that looks ordinary. SAST and secret scanning are the automation the register asks for. They sit beside review. They do not replace a second person. On the WebGoat pipeline that automation is CodeQL plus the secret and dependency scans, and the image still cannot be published until those jobs finish.
 
-This is distinct from [multi-role manipulation](multi-role-manipulation/), where one person holds enough roles that the second person never has to exist.
+This is distinct from [multi-role manipulation](../multi-role-manipulation/), where one person holds enough roles that the second person never has to exist.

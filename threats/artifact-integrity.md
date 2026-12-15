@@ -23,7 +23,7 @@ Without a required signature, provenance, and a check at release, a consumer can
 
 ## What has to be true
 
-A name or a tag is not an integrity check. The statement that matters names the digest, says who built it, and can be checked by someone who does not trust the registry alone. This hub's container-signing notes and the [WebGoat artifact controls](../devsecops/artifacts/) are that control: keyless Cosign on the digest, an SLSA provenance attestation, and a verify job before deploy.
+A name or a tag is not an integrity check. The statement that matters names the digest, says who built it, and can be checked by someone who does not trust the registry alone. This hub's container-signing notes and the [WebGoat artifact controls](../../devsecops/artifacts/) are that control: keyless Cosign on the digest, an SLSA provenance attestation, and a verify job before deploy.
 
 ## Detection
 
@@ -33,4 +33,4 @@ A name or a tag is not an integrity check. The statement that matters names the 
 
 ## Related
 
-[artifact-tampering-window](artifact-tampering-window/) is the gap after the bytes exist and before they are signed. This page is the absence of signing and verification altogether.
+[artifact-tampering-window](../artifact-tampering-window/) is the gap after the bytes exist and before they are signed. This page is the absence of signing and verification altogether.

@@ -47,13 +47,13 @@ Developer → [A] → Source Repository → [B] → Build System → [C,D] → P
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Stale Approval Exploitation | [stale-approval-exploitation](../threats/stale-approval-exploitation/) | L2+ |
-| Branch Protection Bypass | [branch-protection-bypass](../threats/branch-protection-bypass/) | L2+ |
-| Multi-Role Manipulation | [multi-role-manipulation](../threats/multi-role-manipulation/) | L2+ |
-| Insider with commit rights | [insider-threat](../threats/insider-threat/) | L2+ |
+| Stale Approval Exploitation | [stale-approval-exploitation](../../threats/stale-approval-exploitation/) | L2+ |
+| Branch Protection Bypass | [branch-protection-bypass](../../threats/branch-protection-bypass/) | L2+ |
+| Multi-Role Manipulation | [multi-role-manipulation](../../threats/multi-role-manipulation/) | L2+ |
+| Insider with commit rights | [insider-threat](../../threats/insider-threat/) | L2+ |
 
 **Mitigations:**
-- [Branch Protection Hardening](../mitigations/branch-protection-hardening/)
+- [Branch Protection Hardening](../../mitigations/branch-protection-hardening/)
 - Signed commits (`git commit -S`)
 - CODEOWNERS enforcement
 
@@ -89,7 +89,7 @@ and be detectable through monitoring.
 | Developer uses local Makefile variant that skips tests | L3 (control plane enforces official instructions) |
 | CI workflow modified to skip security scans | L2+ (with branch protection on workflow files) |
 
-**Mitigation:** [Branch Protection Hardening](../mitigations/branch-protection-hardening/) — CODEOWNERS for `.github/workflows/`
+**Mitigation:** [Branch Protection Hardening](../../mitigations/branch-protection-hardening/) — CODEOWNERS for `.github/workflows/`
 
 ---
 
@@ -99,17 +99,17 @@ and be detectable through monitoring.
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Build System Tampering | [build-system-tampering](../threats/build-system-tampering/) | L3 |
-| Cache poisoning and compromised self-hosted runners | [build-system-tampering](../threats/build-system-tampering/) | L3, or avoid self-hosted runners |
-| Build tool compromise | [build-tool-compromise](../threats/build-tool-compromise/) | L2+ (checksums); L3 for platform isolation |
-| Build environment isolation | [build-isolation](../threats/build-isolation/) | L3 for self-hosted agents |
-| Credentials in the job or the log | [build-credential-exposure](../threats/build-credential-exposure/) | L2+ (short-lived tokens) |
-| Gap between build and signature | [artifact-tampering-window](../threats/artifact-tampering-window/) | L2+ sign the digest; L3 for platform provenance |
-| Secret in the repository | [secret-management](../threats/secret-management/) | Scanning, not an SLSA level by itself |
+| Build System Tampering | [build-system-tampering](../../threats/build-system-tampering/) | L3 |
+| Cache poisoning and compromised self-hosted runners | [build-system-tampering](../../threats/build-system-tampering/) | L3, or avoid self-hosted runners |
+| Build tool compromise | [build-tool-compromise](../../threats/build-tool-compromise/) | L2+ (checksums); L3 for platform isolation |
+| Build environment isolation | [build-isolation](../../threats/build-isolation/) | L3 for self-hosted agents |
+| Credentials in the job or the log | [build-credential-exposure](../../threats/build-credential-exposure/) | L2+ (short-lived tokens) |
+| Gap between build and signature | [artifact-tampering-window](../../threats/artifact-tampering-window/) | L2+ sign the digest; L3 for platform provenance |
+| Secret in the repository | [secret-management](../../threats/secret-management/) | Scanning, not an SLSA level by itself |
 
 **Mitigations:**
 - Use GitHub-hosted or GitLab.com shared runners (not self-hosted) where possible
-- [Container Signing](../mitigations/container-signing/) — detect tampering post-build
+- [Container Signing](../../mitigations/container-signing/) — detect tampering post-build
 - SLSA Level 3 platform isolation (GitLab 18.3+ experimental, slsa-github-generator)
 
 ---
@@ -120,14 +120,14 @@ and be detectable through monitoring.
 
 | Finding | Document | SLSA Level Required |
 |---------|----------|---------------------|
-| Dependency Confusion | [dependency-confusion](../threats/dependency-confusion/) | L2+ (with pinning) |
-| Known-vulnerable dependencies | [vulnerable-dependencies](../threats/vulnerable-dependencies/) | L2+ (pinning, scanning, SBOM) |
-| Install scripts on a pull request | [dependency-install-scripts](../threats/dependency-install-scripts/) | L2+ (review before restore; no secrets on that job) |
-| Unpinned third-party Actions | [third-party-actions](../threats/third-party-actions/) | SHA pin |
+| Dependency Confusion | [dependency-confusion](../../threats/dependency-confusion/) | L2+ (with pinning) |
+| Known-vulnerable dependencies | [vulnerable-dependencies](../../threats/vulnerable-dependencies/) | L2+ (pinning, scanning, SBOM) |
+| Install scripts on a pull request | [dependency-install-scripts](../../threats/dependency-install-scripts/) | L2+ (review before restore; no secrets on that job) |
+| Unpinned third-party Actions | [third-party-actions](../../threats/third-party-actions/) | SHA pin |
 
 **Mitigations:**
-- [Dependency Pinning](../mitigations/dependency-pinning/)
-- [Lockfile Enforcement](../mitigations/lockfile-enforcement/)
+- [Dependency Pinning](../../mitigations/dependency-pinning/)
+- [Lockfile Enforcement](../../mitigations/lockfile-enforcement/)
 - OSV-Scanner / Grype for continuous vulnerability scanning
 - Dependency Review Action for PR gating
 
@@ -142,8 +142,8 @@ and be detectable through monitoring.
 | Admin merges directly to main | Addressed by "enforce admins" branch protection |
 | Workflow modified to skip security scans | Addressed by CODEOWNERS on `.github/workflows/` |
 | GitHub App token bypasses branch protection | Addressed by GitHub Enterprise App branch protection settings |
-| Fork builds, `pull_request_target`, unanchored actor filters | [untrusted-ci-triggers](../threats/untrusted-ci-triggers/) |
-| Build identity can administer the repository | [privileged-build-access](../threats/privileged-build-access/) |
+| Fork builds, `pull_request_target`, unanchored actor filters | [untrusted-ci-triggers](../../threats/untrusted-ci-triggers/) |
+| Build identity can administer the repository | [privileged-build-access](../../threats/privileged-build-access/) |
 
 ---
 
@@ -156,7 +156,7 @@ and be detectable through monitoring.
 | npm registry compromise | Consumers: verify package signatures; use `npm audit signatures` |
 | PyPI malware upload | Consumers: hash pin; use `pip install --require-hashes` |
 | Docker Hub image replacement | Consumers: pull by digest, not tag; verify cosign signature |
-| No signature or provenance at all | [artifact-integrity](../threats/artifact-integrity/) |
+| No signature or provenance at all | [artifact-integrity](../../threats/artifact-integrity/) |
 
 ---
 

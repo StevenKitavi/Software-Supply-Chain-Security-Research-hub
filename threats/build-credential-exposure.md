@@ -28,7 +28,7 @@ Owner of both: SecOps. The current process stores secrets in GitHub or Jenkins, 
 
 ## What changes if the build is hostile
 
-Anything the job can read, code that the job runs can read. That includes a dependency install and a pull request build. Limiting the lifetime and the scope of the token cuts off the value of a copy. It does not make it safe to hand a long-lived cloud key to an untrusted pull request. That case is [untrusted CI triggers](untrusted-ci-triggers/).
+Anything the job can read, code that the job runs can read. That includes a dependency install and a pull request build. Limiting the lifetime and the scope of the token cuts off the value of a copy. It does not make it safe to hand a long-lived cloud key to an untrusted pull request. That case is [untrusted CI triggers](../untrusted-ci-triggers/).
 
 Masking a log line is not a guarantee. A split token, an encoded token, or a tool that writes its own log file can miss the mask. Prefer not printing secrets, then scrub archived logs.
 
@@ -38,4 +38,4 @@ Masking a log line is not a guarantee. A split token, an encoded token, or a too
 - A log line that contains a credential prefix the mask did not catch
 - A job that receives a production token and also checks out untrusted code
 
-Committed secrets are the separate [secret management](secret-management/) row.
+Committed secrets are the separate [secret management](../secret-management/) row.

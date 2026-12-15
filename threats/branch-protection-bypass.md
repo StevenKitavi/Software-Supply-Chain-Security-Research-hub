@@ -13,7 +13,7 @@ permalink: /threats/branch-protection-bypass/
 **SLSA Threat Category:** A — Submit unauthorized change to source repository  
 **Minimum SLSA Level to Mitigate:** Level 2  
 **Severity:** Critical  
-**Mitigation:** [branch-protection-hardening](../mitigations/branch-protection-hardening/)
+**Mitigation:** [branch-protection-hardening](../../mitigations/branch-protection-hardening/)
 
 ## Risk register
 
@@ -108,7 +108,7 @@ without triggering review processes.
 
 ## Mitigation
 
-See [branch-protection-hardening](../mitigations/branch-protection-hardening/).
+See [branch-protection-hardening](../../mitigations/branch-protection-hardening/).
 
 **Quick summary:**
 - Enable "Restrict who can dismiss pull request reviews"

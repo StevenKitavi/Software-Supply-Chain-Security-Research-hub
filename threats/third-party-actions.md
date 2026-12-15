@@ -24,7 +24,7 @@ A GitHub Action is code that runs inside the build and can read what that job ca
 
 A tag such as `@v1` moves when the publisher moves it. The job then runs different code without a commit in the repository that uses it. A SHA pin changes only when someone updates the workflow. Dependabot can still propose that update as a reviewable pull request.
 
-The WebGoat workflows pin third-party actions to SHAs and leave the version in a trailing comment. See [source and repository controls](../devsecops/source-and-repo/).
+The WebGoat workflows pin third-party actions to SHAs and leave the version in a trailing comment. See [source and repository controls](../../devsecops/source-and-repo/).
 
 ## Detection
 

@@ -22,7 +22,7 @@ A pull request can add a dependency whose install step runs as soon as the build
 
 ## Why scan-after-install is late
 
-Restore is the moment the new package's code runs, if the ecosystem allows install scripts. A vulnerability report produced after that step can still block the merge. It cannot unwind a script that already ran in that job. The job that restores untrusted dependency changes should have no secrets. [Dependency Review](../devsecops/source-and-repo/) looks at the manifest diff before merge, which is the earlier gate. Grype and Trivy remain the later gate for known vulnerabilities. See [vulnerable dependencies](vulnerable-dependencies/).
+Restore is the moment the new package's code runs, if the ecosystem allows install scripts. A vulnerability report produced after that step can still block the merge. It cannot unwind a script that already ran in that job. The job that restores untrusted dependency changes should have no secrets. [Dependency Review](../../devsecops/source-and-repo/) looks at the manifest diff before merge, which is the earlier gate. Grype and Trivy remain the later gate for known vulnerabilities. See [vulnerable dependencies](../vulnerable-dependencies/).
 
 ## Detection
 

@@ -24,8 +24,8 @@ A compromised build can read the secrets that the job is allowed to use. The reg
 
 Scanning finds secrets that were committed. It does not remove a secret from a job that legitimately needs it. Those two problems are different:
 
-- A secret in git history is [the Gitleaks control](../devsecops/source-and-repo/).
-- A secret injected into a running job, or printed in a log, is [build credential exposure](build-credential-exposure/).
+- A secret in git history is [the Gitleaks control](../../devsecops/source-and-repo/).
+- A secret injected into a running job, or printed in a log, is [build credential exposure](../build-credential-exposure/).
 
 The register's current process already scopes secrets to environments. The gap it records is that scoping still hands the value to the job for the whole run, and that committed secrets are not scanned automatically.
 

@@ -22,9 +22,9 @@ An artifact can be changed after it is built and before it is signed. The signat
 
 ## What the WebGoat pipeline does
 
-The image is pushed, then signed and attested in later jobs, then verified before deploy. That closes the gap for anyone who only trusts a verified digest. It does not make the unsigned tag safe during the jobs in between. The register's point stands: the bytes that get signed must be the bytes that were just built, identified by digest, and deploy must refuse an image that fails verification. See [artifact controls](../devsecops/artifacts/) and [artifact integrity](artifact-integrity/).
+The image is pushed, then signed and attested in later jobs, then verified before deploy. That closes the gap for anyone who only trusts a verified digest. It does not make the unsigned tag safe during the jobs in between. The register's point stands: the bytes that get signed must be the bytes that were just built, identified by digest, and deploy must refuse an image that fails verification. See [artifact controls](../../devsecops/artifacts/) and [artifact integrity](../artifact-integrity/).
 
-A provenance statement produced by the same trusted platform, rather than by a later step the build can influence, is the SLSA Level 3 version of closing this window. See [build system tampering](build-system-tampering/).
+A provenance statement produced by the same trusted platform, rather than by a later step the build can influence, is the SLSA Level 3 version of closing this window. See [build system tampering](../build-system-tampering/).
 
 ## Detection
 
