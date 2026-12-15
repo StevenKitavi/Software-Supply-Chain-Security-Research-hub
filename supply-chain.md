@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Home
+title: Overview
 nav_order: 1
 permalink: /supply-chain/
 ---
