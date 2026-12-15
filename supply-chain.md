@@ -7,7 +7,7 @@ permalink: /supply-chain/
 
 <div class="home-hero">
   <h1>Software Supply Chain <span class="gradient-text">Security</span> Research Hub</h1>
-  <p class="home-subtitle">Independent, verifiable research on the SLSA framework, supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, dependency integrity, and the DevSecOps pipeline around VulnerableWebGoat.NET.</p>
+  <p class="home-subtitle">Independent, verifiable research on the SLSA framework, supply chain attack patterns, and practical mitigations — spanning GitHub Actions, GitLab CI/CD, container signing, and dependency integrity.</p>
   <div class="home-meta">
     <span>Last updated: <strong>November 2026</strong></span>
     <a href="https://github.com/StevenKitavi/Software-Supply-Chain-Security-Research-hub" class="home-btn">GitHub ↗</a>
@@ -21,13 +21,6 @@ permalink: /supply-chain/
     <h3><a href="{{ '/threats/' | relative_url }}">SLSA Threats A–H</a></h3>
     <p>Write-ups for each SLSA threat category, plus the August 2025 risk register: scores, the control already in place, and the remediation named for each row.</p>
     <a href="{{ '/threats/' | relative_url }}" class="card-link">Explore threats →</a>
-  </div>
-
-  <div class="home-card" style="border-left-color:#fbbf24">
-    <div class="home-card-label" style="color:#fbbf24">DevSecOps</div>
-    <h3><a href="{{ '/devsecops/' | relative_url }}">Controls on VulnerableWebGoat.NET</a></h3>
-    <p>The pipeline added around the WebGoat.NET learning app: Gitleaks, Dependency Review, Grype and Trivy, CodeQL, Syft SBOMs, keyless Cosign, SLSA provenance, and host hardening with Ansible and Docker CIS.</p>
-    <a href="{{ '/devsecops/' | relative_url }}" class="card-link">Open DevSecOps →</a>
   </div>
 
   <div class="home-card" style="border-left-color:#38bdf8">

@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Source and repository
-parent: DevSecOps
-nav_order: 2
+nav_exclude: true
 permalink: /devsecops/source-and-repo/
 ---
 

@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Artifact integrity
-parent: DevSecOps
-nav_order: 4
+nav_exclude: true
 permalink: /devsecops/artifacts/
 ---
 

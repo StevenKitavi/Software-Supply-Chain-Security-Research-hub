@@ -14,7 +14,7 @@ This repository is a structured, version-controlled research hub documenting ind
 - **in-toto** — link metadata, supply chain layouts, and integration with SLSA
 - **Sigstore / Cosign** — keyless signing, transparency logs, and container attestation
 - **SBOM generation and verification** (CycloneDX, SPDX)
-- **DevSecOps pipeline controls** on [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET) — secret scanning, SCA, CodeQL, image signing, SLSA provenance, and host hardening
+- **DevSecOps** — a separate section on the site homepage, from design through deploy. The earlier WebGoat control notes remain in `devsecops/` and are linked from the threat pages.
 
 Research is grounded in real-world CI/CD ecosystems (GitHub Actions, GitLab CI) and informed by authoritative references: CISA/NSA guidance, NIST SSDF (SP 800-218), OpenSSF Scorecard, and SLSA v1.2 specification.
 
@@ -30,13 +30,7 @@ Research is grounded in real-world CI/CD ecosystems (GitHub Actions, GitLab CI) 
 ├── SECURITY.md                  # Responsible disclosure policy
 ├── LICENSE                      # CC BY 4.0
 │
-├── devsecops/                   # Controls implemented on VulnerableWebGoat.NET
-│   ├── README.md
-│   ├── pipeline.md
-│   ├── source-and-repo.md
-│   ├── scanning.md
-│   ├── artifacts.md
-│   └── infrastructure.md
+├── devsecops/                   # Homepage section (coming soon) plus the earlier WebGoat notes
 │
 ├── threats/                     # One file per threat scenario
 │   ├── README.md

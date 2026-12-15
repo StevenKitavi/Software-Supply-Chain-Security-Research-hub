@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Pipeline
-parent: DevSecOps
-nav_order: 1
+nav_exclude: true
 permalink: /devsecops/pipeline/
 ---
 

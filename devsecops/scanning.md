@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Scanning
-parent: DevSecOps
-nav_order: 3
+nav_exclude: true
 permalink: /devsecops/scanning/
 ---
 

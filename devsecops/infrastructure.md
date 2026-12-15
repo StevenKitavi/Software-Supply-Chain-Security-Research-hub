@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Infrastructure
-parent: DevSecOps
-nav_order: 5
+nav_exclude: true
 permalink: /devsecops/infrastructure/
 ---
 

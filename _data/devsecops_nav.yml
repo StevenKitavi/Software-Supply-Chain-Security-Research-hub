@@ -1,0 +1,14 @@
+- title: Overview
+  url: /devsecops/
+- title: Design
+  url: /devsecops/design/
+- title: Develop
+  url: /devsecops/develop/
+- title: Build
+  url: /devsecops/build/
+- title: Test
+  url: /devsecops/test/
+- title: Release
+  url: /devsecops/release/
+- title: Deploy
+  url: /devsecops/deploy/

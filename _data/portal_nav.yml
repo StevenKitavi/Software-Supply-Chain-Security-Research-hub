@@ -2,6 +2,8 @@
   url: /supply-chain/
 - title: Kubernetes Security |
   url: /kubernetes-security/
+- title: DevSecOps |
+  url: /devsecops/
 - title: Container Security |
   url: /container-security/
 - title: SCA |

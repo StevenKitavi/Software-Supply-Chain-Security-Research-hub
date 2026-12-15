@@ -1,46 +1,58 @@
 ---
-layout: default
+layout: section
 title: DevSecOps
-nav_order: 3
-has_children: true
+nav_exclude: true
+search_exclude: true
 permalink: /devsecops/
+section_nav: devsecops_nav
+section_root: /devsecops/
+description: DevSecOps, from design through deploy. Coming soon.
 ---
 
-# DevSecOps controls
+Coming soon. Six phases. Each page below is a placeholder.
 
-These pages introduce the defensive controls added around [VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET). The application itself is an OWASP learning target. The controls live in GitHub Actions, Dependabot, pre-commit, and Ansible, and they are the subject of this section.
+## Design
 
-The pipeline treats the app as an untrusted workload. A change is scanned before it is built, the image is scanned and attested before it is trusted, and the host is hardened before deploy is allowed to finish
+- [Threat Modeling](design/threat-modeling/)
+- [Secure Design and Requirements](design/secure-design-and-requirements/)
 
-## Where to start
+## Develop
 
-| Page | What it covers |
-|------|----------------|
-| [Pipeline](pipeline/) | Stage order in `Main Pipeline`, from secrets through deploy |
-| [Source and repository](source-and-repo/) | Gitleaks, pre-commit, Dependency Review, branch protection, Dependabot, Scorecard |
-| [Scanning](scanning/) | Grype, Trivy filesystem and image scans, CodeQL |
-| [Artifact integrity](artifacts/) | Syft SBOMs, keyless Cosign, SLSA provenance, verification |
-| [Infrastructure](infrastructure/) | OS hardening, Fail2ban, Docker CIS, Active Directory GPO |
+- [IDE and AI-Assisted Development Security](develop/ide-and-ai-assisted-development-security/)
+- [Secure Code Review](develop/secure-code-review/)
+- [Developer Workstation and Dev Container Security](develop/developer-workstation-and-dev-container-security/)
+- [AI Agent and MCP Security](develop/ai-agent-and-mcp-security/)
+- [Pre-commit](develop/pre-commit/)
+  - [Pre-commit](develop/pre-commit/pre-commit/)
+  - [Secrets Management](develop/pre-commit/secrets-management/)
+  - [Linting Code](develop/pre-commit/linting-code/)
+  - [Repository Hardening](develop/pre-commit/repository-hardening/)
 
-## Control map
+## Build
 
-| Layer | Control | Workflow or config |
-|-------|---------|--------------------|
-| Runner | Egress audit on every job | `step-security/harden-runner` |
-| Secrets | History and working-tree secret scan | `gitleaks.yml`, `.pre-commit-config.yaml` |
-| Source | Required reviews, stale-review dismissal, admin enforcement | `.github/protector.yml` |
-| Dependencies | PR diff of known-vulnerable packages | `dependency-review.yml` |
-| Dependencies | Scheduled version updates | `.github/dependabot.yml` |
-| Build | .NET restore, build, and test on 8 and 9 | `pipeline.yml`, `dotnet.yml` |
-| SCA | Filesystem vulnerability scan | `grype.yml`, `trivy-sca.yml` |
-| SAST | CodeQL for the .NET codebase | `codeql.yml` |
-| Image | Container vulnerability scan after push | `trivy.yml` |
-| SBOM | Syft plus an SBOM attestation | `syft.yml` |
-| Signing | Keyless Cosign on the image digest | `cosign.yml` |
-| Provenance | SLSA build provenance pushed to GHCR | `slsa.yml` |
-| Admission | Cosign and `gh attestation verify` before deploy | stage 8 in `pipeline.yml` |
-| Host | Fail2ban and dev-sec OS hardening | `infrastructure-hardening.yml` |
-| Runtime | Docker install, then CIS daemon hardening and InSpec | `docker-install.yml`, `docker-cis-harden.yml` |
-| Posture | OpenSSF Scorecard on a schedule | `scorecard.yml` |
+- [Security Gates](build/security-gates/)
+- [Static Analysis](build/static-analysis/)
+- [Software Composition Analysis](build/software-composition-analysis/)
+- [Container Security](build/container-security/)
+- [Infrastructure as Code Security](build/infrastructure-as-code-security/)
+- [Supply Chain Security](build/supply-chain-security/)
 
-Source repository: [StevenKitavi/VulnerableWebGoat.NET](https://github.com/StevenKitavi/VulnerableWebGoat.NET).
+## Test
+
+- [Interactive Application Security Testing (IAST)](test/interactive-application-security-testing/)
+- [Dynamic Application Security Testing (DAST)](test/dynamic-application-security-testing/)
+- [Mobile Application Security Testing](test/mobile-application-security-testing/)
+- [API Security](test/api-security/)
+- [Misconfiguration Check](test/misconfiguration-check/)
+- [AI/LLM Application Security Testing and Red Teaming](test/ai-llm-application-security-testing/)
+- [Fuzz Testing](test/fuzz-testing/)
+- [Security Regression Testing](test/security-regression-testing/)
+
+## Release
+
+- [Release](release/release/)
+
+## Deploy
+
+- [Deploy](deploy/deploy/)
+- [Secrets in Kubernetes and GitOps](deploy/secrets-in-kubernetes-and-gitops/)
