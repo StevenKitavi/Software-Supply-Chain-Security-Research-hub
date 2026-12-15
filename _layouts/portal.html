@@ -34,7 +34,7 @@
       <div class="incident-label">Team SoftwareNeurotics</div>
       <h1>
         {% if page.portal_before %}
-          {{ page.portal_before }} <span class="highlight">{{ page.portal_highlight }}</span><br>{{ page.portal_after }}
+          {{ page.portal_before }} <span class="highlight">{{ page.portal_highlight }}</span>{% if page.portal_after %}<br>{{ page.portal_after }}{% endif %}
         {% else %}
           {{ page.title }}
         {% endif %}
