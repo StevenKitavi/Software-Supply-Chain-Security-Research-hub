@@ -92,6 +92,7 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    if (!document.body.classList.contains("doc-page")) return;
     var content = document.querySelector("#main-content");
     var wrap = document.querySelector(".main-content-wrap");
     if (!content || !wrap || wrap.querySelector(".page-toc")) return;

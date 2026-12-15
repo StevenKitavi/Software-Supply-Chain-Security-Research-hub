@@ -19,8 +19,6 @@
   right: 0 !important;
   padding-left: 2rem !important;
   padding-right: 2rem !important;
-  background: #1a1830 !important;
-  border-bottom: 1px solid #2a2744 !important;
 }
 .search { flex: 1 1 0 !important; max-width: 560px !important; }
 .nav-list .nav-list-link { padding: 0.42rem 0.85rem !important; }
@@ -118,14 +116,15 @@ body {
 p { margin-bottom: 1.3rem; max-width: 80ch; }
 
 h1 {
-  font-size: 2.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   margin-bottom: 1.2rem;
-  color: #f3f4f8;
-  background: none;
-  -webkit-text-fill-color: #f3f4f8;
+  background: linear-gradient(135deg, #ff2d78 0%, #c026d3 40%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 h2 {
   font-size: 1.5rem;
@@ -170,14 +169,10 @@ code, pre, kbd, tt {
   text-decoration: none;
 }
 .nav-list .nav-list-link.active {
-  color: #f4f4fb !important;
-  background: #2c2948;
-  border-left: none;
-  border-radius: 6px;
+  color: #ff2d78 !important;
+  background: rgba(255, 45, 120, 0.09);
+  border-left: 2px solid #ff2d78;
   font-weight: 600;
-}
-.nav-list .nav-list-item .nav-list-link.active {
-  box-shadow: inset 0 0 0 1px rgba(124, 108, 240, 0.28);
 }
 .nav-list-item > .nav-list-link {
   font-weight: 500;
@@ -356,7 +351,31 @@ ol li::marker { color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-s
   .main::before { left: 0; }
 }
 @media (min-width: 1600px) {
-  .main-content-wrap { padding-left: 2rem !important; padding-right: 1.25rem !important; }
+  .main-content-wrap { padding-left: 5rem !important; padding-right: 5rem !important; }
+}
+
+// Documentation pages only. The supply-chain overview (layout: home) and the
+// landing page keep the previous theme.
+body.doc-page h1 {
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #f3f4f8;
+  background: none;
+  -webkit-text-fill-color: #f3f4f8;
+}
+body.doc-page .main-header {
+  background: #1a1830 !important;
+  border-bottom: 1px solid #2a2744 !important;
+}
+body.doc-page .nav-list .nav-list-link.active {
+  color: #f4f4fb !important;
+  background: #2c2948;
+  border-left: none;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(124, 108, 240, 0.28);
 }
 
 // Right-hand table of contents, in the style of the OWASP docs rail.
@@ -401,7 +420,7 @@ ol li::marker { color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-s
 }
 
 @media (min-width: 1100px) {
-  .main-content-wrap {
+  body.doc-page .main-content-wrap {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) 230px;
     column-gap: 2.25rem;
@@ -412,11 +431,11 @@ ol li::marker { color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-s
     padding-left: 2rem !important;
     padding-right: 1.25rem !important;
   }
-  .main-content-wrap > .breadcrumb-nav,
-  .main-content-wrap > #main-content {
+  body.doc-page .main-content-wrap > .breadcrumb-nav,
+  body.doc-page .main-content-wrap > #main-content {
     grid-column: 1;
   }
-  .page-toc {
+  body.doc-page .page-toc {
     display: block;
     grid-column: 2;
     grid-row: 1 / span 4;

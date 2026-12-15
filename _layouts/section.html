@@ -59,5 +59,61 @@
 
     {% include portal_nav.html %}
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var page = document.querySelector(".section-page");
+      var prose = page && page.querySelector(".section-prose");
+      if (!page || !prose || page.querySelector(".page-toc")) return;
+      var headings = Array.prototype.filter.call(
+        prose.querySelectorAll("h2, h3"),
+        function (heading) { return heading.textContent.trim().length; }
+      );
+      if (headings.length < 2) return;
+      headings.forEach(function (heading) {
+        if (!heading.id) {
+          heading.id = heading.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        }
+      });
+      var aside = document.createElement("aside");
+      aside.className = "page-toc";
+      var title = document.createElement("p");
+      title.className = "page-toc-title";
+      title.textContent = "Table of contents";
+      var nav = document.createElement("nav");
+      nav.setAttribute("aria-label", "Table of contents");
+      var list = document.createElement("ul");
+      headings.forEach(function (heading) {
+        var item = document.createElement("li");
+        item.className = heading.tagName === "H3" ? "page-toc-h3" : "page-toc-h2";
+        var link = document.createElement("a");
+        link.href = "#" + heading.id;
+        link.textContent = heading.textContent.replace(/\s+/g, " ").trim();
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      nav.appendChild(list);
+      aside.appendChild(title);
+      aside.appendChild(nav);
+      page.classList.add("has-toc");
+      page.insertBefore(aside, page.querySelector(".tabs-header"));
+
+      var links = list.querySelectorAll("a");
+      var byId = {};
+      Array.prototype.forEach.call(links, function (link) {
+        byId[link.getAttribute("href").slice(1)] = link;
+      });
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+          if (!visible.length) return;
+          visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+          Array.prototype.forEach.call(links, function (link) { link.classList.remove("active"); });
+          var current = byId[visible[0].target.id];
+          if (current) current.classList.add("active");
+        }, { rootMargin: "-88px 0px -65% 0px", threshold: 0 });
+        headings.forEach(function (heading) { observer.observe(heading); });
+      }
+    });
+  </script>
 </body>
 </html>
