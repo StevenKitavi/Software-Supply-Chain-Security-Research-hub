@@ -114,12 +114,21 @@ def _section(directory: Path, title: str, *, legacy: set[str] | None = None) -> 
         else:
             sub_title, sub_order = sub.name.replace("-", " ").title(), 1000
         subsections.append((sub_order, sub_title, sub))
-    for _, sub_title, sub in sorted(subsections, key=lambda item: (item[0], item[1].lower())):
-        children.append(_section(sub, sub_title))
+    early = []
+    late = []
+    for sub_order, sub_title, sub in sorted(subsections, key=lambda item: (item[0], item[1].lower())):
+        section = _section(sub, sub_title)
+        # nav_order 50 and above stays under WebGoat controls.
+        if sub_order >= 50:
+            late.append(section)
+        else:
+            early.append(section)
+    children.extend(early)
     if legacy_pages:
         children.append({
             "WebGoat controls": [{page_title: rel} for _, page_title, rel in legacy_pages]
         })
+    children.extend(late)
     return {title: children}
 
 
