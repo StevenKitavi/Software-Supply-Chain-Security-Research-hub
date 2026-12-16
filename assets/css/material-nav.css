@@ -1,3 +1,65 @@
+/* Homepage palette: deep background, pink accent, blue links. */
+[data-md-color-scheme="slate"][data-md-color-primary="indigo"] {
+  --md-default-bg-color: #1a1923;
+  --md-default-bg-color--light: #2f2e3a;
+  --md-default-bg-color--lighter: #3d3c4a;
+  --md-default-bg-color--lightest: #3d3c4a;
+  --md-default-fg-color: rgba(255, 255, 255, 0.92);
+  --md-default-fg-color--light: #b8b7c5;
+  --md-default-fg-color--lighter: #a8a7b7;
+  --md-default-fg-color--lightest: rgba(168, 167, 183, 0.32);
+  --md-primary-fg-color: #1a1923;
+  --md-primary-fg-color--light: #2f2e3a;
+  --md-primary-fg-color--dark: #14131c;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #fc80ff;
+  --md-accent-fg-color--transparent: rgba(252, 128, 255, 0.1);
+  --md-typeset-a-color: #60a5fa;
+  --md-code-bg-color: #2f2e3a;
+  --md-code-fg-color: #ffffff;
+  --md-code-hl-keyword-color: #60a5fa;
+  --md-code-hl-string-color: #22c55e;
+  --md-code-hl-function-color: #fc80ff;
+  --md-code-hl-constant-color: #c4b5fd;
+  --md-footer-bg-color: #14131c;
+  --md-footer-bg-color--dark: #14131c;
+  --md-footer-fg-color: #b8b7c5;
+  --md-footer-fg-color--light: #a8a7b7;
+  --md-footer-fg-color--lighter: #6f6e7c;
+}
+
+[data-md-color-accent="indigo"] {
+  --md-accent-fg-color: #fc80ff;
+  --md-accent-fg-color--transparent: rgba(252, 128, 255, 0.1);
+}
+
+.md-header {
+  border-bottom: 1px solid #3d3c4a;
+  box-shadow: none;
+}
+
+.md-tabs {
+  background: #1a1923;
+}
+
+.md-tabs__link {
+  color: #a8a7b7;
+}
+
+.md-tabs__link:hover {
+  color: #ffffff;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: #fc80ff;
+}
+
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: #fc80ff;
+}
+
 /* Material hides the section tabs below 1220px and folds every
    section into one menu. Keep the tabs, and show only the open section. */
 @media screen and (max-width: 76.234375em) {
