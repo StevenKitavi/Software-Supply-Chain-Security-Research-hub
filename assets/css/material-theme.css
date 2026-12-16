@@ -1,5 +1,5 @@
-/* Homepage palette: deep background, pink accent, blue links. */
-[data-md-color-scheme="slate"][data-md-color-primary="indigo"] {
+/* Homepage palette: #1a1923 background, #FC80FF pink, muted menu text. */
+[data-md-color-scheme="slate"] {
   --md-default-bg-color: #1a1923;
   --md-default-bg-color--light: #2f2e3a;
   --md-default-bg-color--lighter: #3d3c4a;
@@ -15,12 +15,12 @@
   --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
   --md-accent-fg-color: #fc80ff;
   --md-accent-fg-color--transparent: rgba(252, 128, 255, 0.1);
-  --md-typeset-a-color: #60a5fa;
+  --md-typeset-a-color: #fc80ff;
   --md-code-bg-color: #2f2e3a;
   --md-code-fg-color: #ffffff;
-  --md-code-hl-keyword-color: #60a5fa;
+  --md-code-hl-keyword-color: #fc80ff;
   --md-code-hl-string-color: #22c55e;
-  --md-code-hl-function-color: #fc80ff;
+  --md-code-hl-function-color: #e9d5ff;
   --md-code-hl-constant-color: #c4b5fd;
   --md-footer-bg-color: #14131c;
   --md-footer-bg-color--dark: #14131c;
@@ -29,9 +29,10 @@
   --md-footer-fg-color--lighter: #6f6e7c;
 }
 
-[data-md-color-accent="indigo"] {
-  --md-accent-fg-color: #fc80ff;
-  --md-accent-fg-color--transparent: rgba(252, 128, 255, 0.1);
+.md-header,
+.md-tabs {
+  background-color: #1a1923 !important;
+  color: #ffffff;
 }
 
 .md-header {
@@ -39,25 +40,29 @@
   box-shadow: none;
 }
 
-.md-tabs {
-  background: #1a1923;
+.md-search__form {
+  background-color: #2f2e3a !important;
 }
 
-.md-tabs__link {
+.md-tabs__link,
+.md-nav__link {
   color: #a8a7b7;
 }
 
-.md-tabs__link:hover {
+.md-tabs__link:hover,
+.md-nav__link:hover {
   color: #ffffff;
 }
 
-.md-tabs__item--active .md-tabs__link {
-  color: #fc80ff;
+.md-tabs__item--active .md-tabs__link,
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link,
+.md-typeset a {
+  color: #fc80ff !important;
 }
 
-.md-nav__link--active,
-.md-nav__item--active > .md-nav__link {
-  color: #fc80ff;
+.md-typeset a:hover {
+  color: #ffffff !important;
 }
 
 /* Material hides the section tabs below 1220px and folds every

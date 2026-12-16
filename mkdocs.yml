@@ -16,8 +16,8 @@ theme:
   favicon: assets/images/favicon-32.png
   palette:
     scheme: slate
-    primary: indigo
-    accent: indigo
+    primary: black
+    accent: pink
   features:
     - navigation.tabs
     - navigation.tabs.sticky
@@ -52,7 +52,7 @@ markdown_extensions:
       custom_checkbox: true
 
 extra_css:
-  - assets/css/material-nav.css
+  - assets/css/material-theme.css
 
 hooks:
   - hooks/materialize.py
