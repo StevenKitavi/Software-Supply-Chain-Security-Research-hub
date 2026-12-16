@@ -17,6 +17,11 @@ LEGACY_DEVSECOPS = {
     "infrastructure.md",
     "source-and-repo.md",
 }
+GITHUB_ACTIONS_PAGES = (
+    ("Overview", "devsecops/github-actions-overview.md"),
+    ("Sample DevSecOps Pipeline", "devsecops/sample-devsecops-pipeline.md"),
+)
+GITHUB_ACTIONS_FILES = {Path(rel).name for _, rel in GITHUB_ACTIONS_PAGES}
 
 
 def _front_matter(path: Path) -> str:
@@ -98,7 +103,10 @@ def _section(directory: Path, title: str, *, legacy: set[str] | None = None) -> 
     kept = []
     legacy_pages = []
     for order, page_title, rel in pages:
-        if Path(rel).name in legacy:
+        name = Path(rel).name
+        if name in GITHUB_ACTIONS_FILES:
+            continue
+        if name in legacy:
             legacy_pages.append((order, page_title, rel))
         else:
             kept.append((order, page_title, rel))
@@ -118,16 +126,16 @@ def _section(directory: Path, title: str, *, legacy: set[str] | None = None) -> 
     late = []
     for sub_order, sub_title, sub in sorted(subsections, key=lambda item: (item[0], item[1].lower())):
         section = _section(sub, sub_title)
-        # nav_order 50 and above stays under WebGoat controls.
+        # nav_order 50 and above stays under the GitHub Actions section.
         if sub_order >= 50:
             late.append(section)
         else:
             early.append(section)
     children.extend(early)
     if legacy_pages:
-        children.append({
-            "WebGoat controls": [{page_title: rel} for _, page_title, rel in legacy_pages]
-        })
+        github_actions = [{title: rel} for title, rel in GITHUB_ACTIONS_PAGES]
+        github_actions.extend({page_title: rel} for _, page_title, rel in legacy_pages)
+        children.append({"Practical DevSecOps with GitHub Actions": github_actions})
     children.extend(late)
     return {title: children}
 
