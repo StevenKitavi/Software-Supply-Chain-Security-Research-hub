@@ -54,5 +54,8 @@ markdown_extensions:
 extra_css:
   - assets/css/material-theme.css
 
+extra_javascript:
+  - assets/javascripts/mermaid-zoom.js
+
 hooks:
   - hooks/materialize.py

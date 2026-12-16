@@ -81,3 +81,56 @@
     display: block;
   }
 }
+
+.diagram-zoom {
+  margin: 1.2rem 0 1.8rem;
+  border: 1px solid #3d3c4a;
+  border-radius: 8px;
+  background: #14131c;
+  scroll-margin-top: 6.5rem;
+}
+
+.diagram-zoom__bar {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid #3d3c4a;
+  color: #a8a7b7;
+  font-size: 0.8rem;
+}
+
+.diagram-zoom__bar span {
+  margin-right: auto;
+}
+
+.diagram-zoom__bar button {
+  background: #2f2e3a;
+  color: #fff;
+  border: 1px solid #3d3c4a;
+  border-radius: 4px;
+  min-width: 2rem;
+  height: 1.8rem;
+  cursor: pointer;
+}
+
+.diagram-zoom__bar button:hover {
+  color: #fc80ff;
+  border-color: #fc80ff;
+}
+
+.diagram-zoom__viewport {
+  overflow: auto;
+  height: 72vh;
+  min-height: 32rem;
+  cursor: grab;
+}
+
+.diagram-zoom__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.diagram-zoom svg {
+  max-width: none !important;
+  height: auto !important;
+}
