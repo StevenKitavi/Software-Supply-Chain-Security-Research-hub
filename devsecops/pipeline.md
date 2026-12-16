@@ -95,4 +95,4 @@ A green compile is not enough to reach deploy. The image has to be scanned, sign
 
 ## Related hub notes
 
-The same ideas appear in this hub's SLSA write-ups: [container signing]({{ '/mitigations/container-signing/' | relative_url }}), [branch protection]({{ '/mitigations/branch-protection-hardening/' | relative_url }}), and the [GitHub Actions assessment]({{ '/assessments/github-actions-assessment/' | relative_url }}). The WebGoat pipeline is the place those controls run together on one .NET service.
+The same ideas appear in this hub's SLSA write-ups: [container signing](../mitigations/container-signing.md), [branch protection](../mitigations/branch-protection-hardening.md), and the [GitHub Actions assessment](../assessments/github-actions-assessment.md). The WebGoat pipeline is the place those controls run together on one .NET service.
