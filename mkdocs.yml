@@ -62,5 +62,8 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 
+extra_css:
+  - assets/css/material-nav.css
+
 hooks:
   - hooks/materialize.py

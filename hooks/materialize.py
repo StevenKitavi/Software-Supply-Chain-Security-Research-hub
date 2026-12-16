@@ -137,10 +137,10 @@ def build_nav() -> list:
         {"Software Supply Chain": supply},
         _section(ROOT / "kubernetes-security", "Kubernetes Security"),
         _section(ROOT / "devsecops", "DevSecOps", legacy=LEGACY_DEVSECOPS),
-        {"Container Security": [{"Container Security": "container-security.md"}]},
-        {"SCA": [{"SCA": "sca.md"}]},
-        {"SAST": [{"SAST": "sast.md"}]},
-        {"Threat Modelling": [{"Threat Modelling": "threat-modelling.md"}]},
+        {"Container Security": "container-security.md"},
+        {"SCA": "sca.md"},
+        {"SAST": "sast.md"},
+        {"Threat Modelling": "threat-modelling.md"},
     ]
 
 
