@@ -102,21 +102,7 @@ flowchart LR
     Verify["8. Image Verification<br/>18s"]:::success
 
     %% Kyverno Deployment Gateway (right before Deploy)
-    Verify --> Kyverno
-
-    subgraph Kyverno["Kyverno Security Gateway<br/>(Deployment Admission Gate)"]
-        direction TB
-        K1["• Image signature & attestation verification (Cosign)"]
-        K2["• Require resource requests/limits"]
-        K3["• Disallow privileged / root containers"]
-        K4["• Enforce Pod Security Standards (restricted)"]
-        K5["• Block :latest tags & untrusted registries"]
-        K6["• Require non-root + readOnlyRootFilesystem"]
-        K7["• NetworkPolicy / Ingress restrictions"]
-        K8["• Mandatory labels & securityContext"]
-    end
-
-    class Kyverno kyverno
+    Verify --> Kyverno["Kyverno Security Gateway<br/>(Deployment Admission Gate)<br/>• Image signature & attestation verification (Cosign)<br/>• Require resource requests/limits<br/>• Disallow privileged / root containers<br/>• Enforce Pod Security Standards (restricted)<br/>• Block :latest tags & untrusted registries<br/>• Require non-root + readOnlyRootFilesystem<br/>• NetworkPolicy / Ingress restrictions<br/>• Mandatory labels & securityContext"]:::kyverno
 
     Kyverno --> Deploy["9. Deploy<br/>10s"]:::success
 
