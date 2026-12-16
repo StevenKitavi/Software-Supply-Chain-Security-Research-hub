@@ -67,7 +67,7 @@ We just learned some basic syntax of the Declarative pipeline, and let's learn m
 
 Since we want to use Jenkins to execute the CI/CD jobs, we will remove `.gitlab-ci.yml` from the git repository. Doing so will prevent Gitlab from running the CI jobs on both the **Gitlab Runner** and the **Jenkins** systems.
 
-Visit [https://gitlab-ce-31ddgp1g.lab.practical-devsecops.training/root/django-nv/-/blob/main/.gitlab-ci.yml](https://gitlab-ce-31ddgp1g.lab.practical-devsecops.training/root/django-nv/-/blob/main/.gitlab-ci.yml) and click on the **Delete** button.
+Visit [https://gitlab.example.com/student/example-app/-/blob/main/.gitlab-ci.yml](https://gitlab.example.com/student/example-app/-/blob/main/.gitlab-ci.yml) and click on the **Delete** button.
 
 Add a new file to the repository by clicking on the **+(plus)** button and give it the name `Jenkinsfile`.
 
@@ -133,7 +133,7 @@ We know that the pipeline starts executing the jobs as soon as any change is mad
 
     Ultimately, you can choose either method based on your specific situation.
 
-We can see the results of this pipeline by visiting [https://jenkins-31ddgp1g.lab.practical-devsecops.training/job/django.nv](https://jenkins-31ddgp1g.lab.practical-devsecops.training/job/django.nv).
+We can see the results of this pipeline by visiting [https://jenkins.example.com/job/example-app/](https://jenkins.example.com/job/example-app/).
 
 Click on the appropriate build job/console output to see the job output.
 

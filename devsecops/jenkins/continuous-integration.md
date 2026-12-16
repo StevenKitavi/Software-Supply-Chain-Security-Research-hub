@@ -18,23 +18,23 @@ Since we want to use Jenkins to execute the CI/CD jobs, there is no need for the
 
     Don't forget to disable Auto DevOps in Gitlab as it will execute the job when any changes are pushed to the repository even though the `.gitlab-ci.yaml` file is missing.
 
-Visit [http://gitlab-ce-31ddgp1g.lab.practical-devsecops.training/root/django-nv/-/settings/ci_cd](http://gitlab-ce-31ddgp1g.lab.practical-devsecops.training/root/django-nv/-/settings/ci_cd) and disable it by unchecking **Default to Auto DevOps pipeline**.
+Visit [https://gitlab.example.com/student/example-app/-/settings/ci_cd](https://gitlab.example.com/student/example-app/-/settings/ci_cd) and disable it by unchecking **Default to Auto DevOps pipeline**.
 
 ## Initial git setup
 
 To work with git repositories via Command Line Interface (CLI), aka terminal/command prompt, we need to set up a username and an email. We can use git config commands to set these two settings.
 
 ```bash
-git config --global user.email "student@pdevsecops.com"
+git config --global user.email "student@example.com"
 git config --global user.name "student"
 ```
 
 ## Clone the repository
 
-Let's clone our code in DevSecOps Box.
+Let's clone our code in your workstation.
 
 ```bash
-git clone git@gitlab-ce-31ddgp1g:root/django-nv.git
+git clone git@gitlab.example.com:student/example-app.git
 ```
 
 **Authentication Confirmation Required**
@@ -42,8 +42,8 @@ git clone git@gitlab-ce-31ddgp1g:root/django-nv.git
 If you encounter the following prompt while trying to clone GitLab, type `yes` and press **Enter** to proceed.
 
 ```text
-The authenticity of host 'gitlab-ce-31ddgp1g (10.x.x.x)' can't be established.
-ECDSA key fingerprint is SHA256:U1W8wQm8tgHmuF/T0uf1jNVCzHyhqeJ4MmGG/K4XmcI.
+The authenticity of host 'gitlab.example.com (10.x.x.x)' can't be established.
+ECDSA key fingerprint is SHA256:<host-key-fingerprint>.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
 
@@ -54,7 +54,7 @@ By cloning the above repository, we created a local copy of the remote repositor
 Let's `cd` into this repository to explore its content.
 
 ```bash
-cd django-nv
+cd example-app
 ```
 
 ## Add a file to the repository
@@ -168,13 +168,13 @@ Delta compression using up to 4 threads.
 Compressing objects: 100% (3/3), done.
 Writing objects: 100% (3/3), 557 bytes | 557.00 KiB/s, done.
 Total 3 (delta 1), reused 0 (delta 0)
-To http://gitlab-ce-31ddgp1g.lab.practical-devsecops.training/root/django-nv.git
+To https://gitlab.example.com/student/example-app.git
    d29ace9..33078d5  main -> main
 ```
 
 As discussed earlier, any change to the repo kick starts the pipeline.
 
-We can see the result of this change in Jenkins at [https://jenkins-31ddgp1g.lab.practical-devsecops.training/job/django.nv](https://jenkins-31ddgp1g.lab.practical-devsecops.training/job/django.nv).
+We can see the result of this change in Jenkins at [https://jenkins.example.com/job/example-app/](https://jenkins.example.com/job/example-app/).
 
 > Jenkins Slaves use more resources than GitLab Runners.
 >
