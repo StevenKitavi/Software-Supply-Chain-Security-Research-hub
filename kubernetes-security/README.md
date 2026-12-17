@@ -9,7 +9,9 @@ permalink: "/kubernetes-security/"
 ---
 # Kubernetes Security
 
-Three categories. Hosts and components are each their own page. The third category is the lifecycle, split into build, deploy, and runtime.
+The first and best defense to securing your Kubernetes Cluster is to always run the latest stable version of Kubernetes.
+
+Maintaining a Separate [Container Security](../container-security.md) Program is recommended as running direct updates to the running containers can break the image-container relationship. As this is recommended to always update the source image and redeploy the containers.
 
 ## Hosts
 
